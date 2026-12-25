@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Local Admin Console | NIETS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navy': '#0B1F3A',
+            'navy-soft': '#1F314D',
+            'navy-muted': '#B5C7EA',
+            'gold': '#C9A227',
+            'membership': '#2151DA',
+            'membership-container': '#DCE1FF',
+            'on-membership-container': '#001551',
+            'light-surface': '#FBF9FB',
+            'light-surface-container-low': '#F5F3F6',
+            'light-surface-container': '#EFEDF0',
+            'light-on-surface': '#1B1B1E',
+            'light-on-surface-variant': '#44474D',
+            'light-outline-variant': '#C4C6CE',
+          },
+          fontFamily: {
+            'headline': ['"Playfair Display"', 'serif'],
+            'body': ['"Raleway"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;vertical-align:middle;}</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Platform-Specific Local Admin Header -->
+  <header class="bg-white border-b-2 border-membership sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
+          <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+          <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
+        </svg>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-lg font-bold text-navy leading-none">NIETS Membership</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-membership-container text-on-membership-container uppercase">Local Admin</span>
+          </div>
+          <p class="text-xs text-light-on-surface-variant">Scoped Access: Membership Platform Only</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold">
+        <a href="#" class="px-3 py-1.5 rounded-lg bg-membership-container text-on-membership-container">Approvals Queue</a>
+        <a href="04-membership-portal.html" class="px-3 py-1.5 rounded-lg text-light-on-surface-variant hover:text-navy">Member View</a>
+        <a href="11-qr-certificate-verification.html" class="px-3 py-1.5 rounded-lg text-light-on-surface-variant hover:text-navy">Verify QR Cert</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:block text-right">
+          <div class="text-xs font-bold text-navy">Dr. Amina Bello</div>
+          <div class="text-[11px] text-light-on-surface-variant">Membership Admin</div>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-membership text-white font-bold text-xs flex items-center justify-center">AB</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-5 py-8 space-y-6">
+    <!-- RBAC Notice Banner -->
+    <div class="px-4 py-2.5 rounded-lg bg-membership-container/60 border border-membership/20 flex items-center justify-between flex-wrap gap-2 text-xs text-on-membership-container">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">lock</span>
+        <span><strong>Dedicated Admin View:</strong> This staff account manages <strong>NIETS Membership</strong> only. The Conference and Trainings administrators see the same clean layout for their own programmes.</span>
+      </div>
+      <a href="07-super-admin-dashboard.html" class="font-semibold underline">Switch to Super Admin view →</a>
+    </div>
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-3xl font-bold text-navy">Membership Applications, Dues &amp; Certificates</h1>
+        <p class="text-sm text-light-on-surface-variant mt-1">Approve new applications, confirm online dues payments, update the member directory, and issue QR-verified certificates.</p>
+      </div>
+      <div class="flex gap-2.5">
+        <button onclick="alert('Demo: Exports active member directory as CSV/Excel.')" class="px-4 py-2.5 rounded-lg border border-light-outline-variant bg-white text-sm font-semibold text-navy hover:border-navy transition">Export Directory</button>
+        <button onclick="alert('Demo: Issues batch QR-signed digital certificates to all approved members.')" class="px-4 py-2.5 rounded-lg bg-membership text-white text-sm font-semibold hover:opacity-95 transition inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">workspace_premium</span>
+          Issue QR Certificates
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-light-outline-variant p-5">
+        <div class="text-xs font-semibold text-light-on-surface-variant">Active Members</div>
+        <div class="font-headline text-2xl font-bold text-navy mt-1 tabular-nums">1,428</div>
+        <div class="text-[11px] text-emerald-700 font-semibold mt-1">↑ 6.2% this quarter</div>
+      </div>
+      <div class="bg-white rounded-xl border border-light-outline-variant p-5">
+        <div class="text-xs font-semibold text-light-on-surface-variant">Pending Approvals</div>
+        <div id="pending-count" class="font-headline text-2xl font-bold text-amber-700 mt-1 tabular-nums">14</div>
+        <div class="text-[11px] text-light-on-surface-variant mt-1">3 awaiting document check</div>
+      </div>
+      <div class="bg-white rounded-xl border border-light-outline-variant p-5">
+        <div class="text-xs font-semibold text-light-on-surface-variant">Dues Collected (2026)</div>
+        <div class="font-headline text-2xl font-bold text-navy mt-1 tabular-nums">₦18.6M</div>
+        <div class="text-[11px] text-membership font-semibold mt-1">Confirmed online payments</div>
+      </div>
+      <div class="bg-white rounded-xl border border-light-outline-variant p-5">
+        <div class="text-xs font-semibold text-light-on-surface-variant">QR Certs Issued</div>
+        <div id="cert-count" class="font-headline text-2xl font-bold text-navy mt-1 tabular-nums">1,392</div>
+        <div class="text-[11px] text-light-on-surface-variant mt-1">100% publicly verifiable</div>
+      </div>
+    </div>
+
+    <!-- Approval & Certificate Queue Table -->
+    <section class="bg-white rounded-xl border border-light-outline-variant overflow-hidden">
+      <div class="px-6 py-4 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="font-headline text-xl font-semibold text-navy">Recent Applications &amp; Renewals</h2>
+        <div class="flex gap-2">
+          <input type="search" placeholder="Search member or ID..." class="rounded-lg border-light-outline-variant text-xs py-1.5 px-3 focus:border-membership focus:ring-membership">
+          <select class="rounded-lg border-light-outline-variant text-xs py-1.5 px-3 focus:border-membership focus:ring-membership">
+            <option>All Grades</option>
+            <option>Fellow (FNIETS)</option>
+            <option>Corporate Member</option>
+            <option>Graduate / Student</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="text-[11px] uppercase tracking-wider text-light-on-surface-variant bg-light-surface-container-low border-b border-light-outline-variant">
+              <th class="py-3 px-5 font-semibold">Applicant</th>
+              <th class="py-3 px-4 font-semibold">Membership Grade</th>
+              <th class="py-3 px-4 font-semibold">Dues Payment</th>
+              <th class="py-3 px-4 font-semibold">Submitted</th>
+              <th class="py-3 px-4 font-semibold">Status</th>
+              <th class="py-3 px-5 font-semibold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-surface-container text-sm">
+            <tr id="row-1">
+              <td class="py-3.5 px-5">
+                <div class="font-semibold text-navy">Dr. Yusuf Abdullahi</div>
+                <div class="font-mono text-[11px] text-light-on-surface-variant">APP-2026-0912 · ABU Zaria</div>
+              </td>
+              <td class="py-3.5 px-4 text-xs font-semibold text-navy">Corporate Member</td>
+              <td class="py-3.5 px-4">
+                <span class="font-mono text-xs font-semibold text-emerald-700">₦25,000 · Paid</span>
+                <div class="text-[10px] text-light-on-surface-variant">Receipt: PSK-88210</div>
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">24 Dec 2026</td>
+              <td class="py-3.5 px-4"><span id="status-1" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Pending Review</span></td>
+              <td class="py-3.5 px-5 text-right">
+                <button id="btn-1" onclick="approveMember(1)" class="px-3 py-1.5 rounded-lg bg-membership text-white text-xs font-semibold hover:opacity-90 transition">Approve &amp; Issue QR</button>
+              </td>
+            </tr>
+            <tr id="row-2">
+              <td class="py-3.5 px-5">
+                <div class="font-semibold text-navy">Engr. Ngozi Eze</div>
+                <div class="font-mono text-[11px] text-light-on-surface-variant">APP-2026-0908 · UNN Nsukka</div>
+              </td>
+              <td class="py-3.5 px-4 text-xs font-semibold text-navy">Fellow (FNIETS)</td>
+              <td class="py-3.5 px-4">
+                <span class="font-mono text-xs font-semibold text-emerald-700">₦50,000 · Paid</span>
+                <div class="text-[10px] text-light-on-surface-variant">Receipt: FLW-44109</div>
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">23 Dec 2026</td>
+              <td class="py-3.5 px-4"><span id="status-2" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Pending Review</span></td>
+              <td class="py-3.5 px-5 text-right">
+                <button id="btn-2" onclick="approveMember(2)" class="px-3 py-1.5 rounded-lg bg-membership text-white text-xs font-semibold hover:opacity-90 transition">Approve &amp; Issue QR</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5">
+                <div class="font-semibold text-navy">Engr. Funke Adebayo</div>
+                <div class="font-mono text-[11px] text-light-on-surface-variant">NIETS-F-2026-0148 · Lagos</div>
+              </td>
+              <td class="py-3.5 px-4 text-xs font-semibold text-navy">Fellow (FNIETS)</td>
+              <td class="py-3.5 px-4">
+                <span class="font-mono text-xs font-semibold text-emerald-700">₦50,000 · Renewed</span>
+                <div class="text-[10px] text-light-on-surface-variant">Valid thru 31 Dec 2026</div>
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">14 Jan 2026</td>
+              <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active &amp; Verified</span></td>
+              <td class="py-3.5 px-5 text-right">
+                <a href="11-qr-certificate-verification.html" class="text-xs font-semibold text-membership hover:underline">View QR Cert →</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5">
+                <div class="font-semibold text-navy">Sadiq Mohammed</div>
+                <div class="font-mono text-[11px] text-light-on-surface-variant">APP-2026-0901 · BUK Kano</div>
+              </td>
+              <td class="py-3.5 px-4 text-xs font-semibold text-navy">Graduate Member</td>
+              <td class="py-3.5 px-4">
+                <span class="font-mono text-xs font-semibold text-amber-700">₦10,000 · Unpaid</span>
+                <div class="text-[10px] text-light-on-surface-variant">Invoice emailed</div>
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">21 Dec 2026</td>
+              <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-light-surface-container text-light-on-surface-variant">Awaiting Payment</span></td>
+              <td class="py-3.5 px-5 text-right">
+                <button onclick="alert('Demo: Automated payment reminder email sent to applicant.')" class="text-xs font-semibold text-light-on-surface-variant hover:text-navy">Send Reminder</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let pending = 14, certs = 1392;
+    function approveMember(id) {
+      document.getElementById(`status-${id}`).className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800';
+      document.getElementById(`status-${id}`).textContent = 'Approved · QR Issued';
+      const btn = document.getElementById(`btn-${id}`);
+      btn.outerHTML = '<a href="11-qr-certificate-verification.html" class="text-xs font-semibold text-emerald-700 hover:underline">Certificate Live ✓</a>';
+      pending -= 1; certs += 1;
+      document.getElementById('pending-count').textContent = pending;
+      document.getElementById('cert-count').textContent = certs.toLocaleString();
+    }
+  </script>
+</body>
+</html>
+

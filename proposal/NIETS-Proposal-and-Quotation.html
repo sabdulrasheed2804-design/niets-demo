@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIETS Website Proposal and Quotation — Abdulrasheed Salihu Yusuf</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1F3A', 'navy-soft': '#1F314D', 'navy-muted': '#B5C7EA',
+            gold: '#C9A227', 'gold-soft': '#FFEFCE',
+            membership: '#2151DA', 'membership-bg': '#DCE1FF',
+            journal: '#006D30', 'journal-bg': '#C5FFCA',
+            conference: '#AC3400', 'conference-bg': '#FFDBD0',
+            trainings: '#7331DF', 'trainings-bg': '#EBDDFF',
+          },
+          fontFamily: {
+            headline: ['"Playfair Display"', 'serif'],
+            body: ['"Raleway"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+    @media print {
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      .page-card { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; border-radius: 0 !important; }
+      .page-break { page-break-before: always; break-before: page; }
+      .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+    body { font-feature-settings: "tnum" 1; }
+  </style>
+</head>
+<body class="bg-slate-100 text-[#1B1B1E] font-body antialiased py-6 px-4">
+
+  <!-- Print Helper Bar (Never appears in the PDF) -->
+  <div class="no-print max-w-[210mm] mx-auto mb-4 bg-navy text-white rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-md">
+    <div class="text-xs leading-snug">
+      <strong class="text-gold">Ready to Save as PDF</strong> · Click <strong>Print / Save as PDF</strong>, choose <em>Save as PDF</em>, enable <em>Background graphics</em>, and turn off <em>Headers and footers</em>.
+    </div>
+    <div class="flex gap-2">
+      <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-navy-soft border border-white/15 text-xs font-semibold hover:bg-white/10">← View Live Prototype</a>
+      <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-gold text-navy text-xs font-bold hover:brightness-95">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <!-- Document Canvas -->
+  <article class="page-card max-w-[210mm] mx-auto bg-white shadow-xl rounded-xl border border-slate-200 overflow-hidden">
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <header class="bg-navy text-white px-9 py-7 border-b-4 border-gold">
+      <div class="flex items-start justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <svg class="w-12 h-12 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
+            <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+            <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
+          </svg>
+          <div>
+            <div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase font-semibold">Project Proposal &amp; Quotation</div>
+            <h1 class="font-headline text-[27px] font-bold leading-tight mt-0.5">NIETS Integrated Website &amp; Management System</h1>
+            <p class="text-xs text-navy-muted mt-1">Network of Innovators in Engineering, Technology and Science</p>
+          </div>
+        </div>
+        <div class="text-right shrink-0 text-[11px] text-navy-muted font-mono leading-relaxed">
+          <div class="text-white font-semibold">25 December 2026</div>
+          <div>Valid for 30 Days</div>
+          <div class="text-gold mt-1">Ref: NIETS-2026-Q01</div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div>
+          <span class="text-navy-muted">Prepared by:</span>
+          <strong class="text-white ml-1">Abdulrasheed Salihu Yusuf</strong>
+          <span class="text-navy-muted ml-2">· Software Developer &amp; Data Analyst</span>
+        </div>
+        <div class="font-mono text-[11px] text-gold">09060664394 · sabdulrasheed2804@gmail.com</div>
+      </div>
+    </header>
+
+    <div class="px-9 py-6 space-y-5 text-[12.5px] leading-relaxed">
+
+      <!-- At-a-Glance Summary Cards -->
+      <section class="grid grid-cols-3 gap-3 avoid-break">
+        <div class="p-3.5 rounded-lg bg-[#F5F3F6] border border-slate-200 border-l-4 border-l-navy">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Total Cost</div>
+          <div class="font-headline text-2xl font-bold text-navy mt-0.5">₦2,800,000</div>
+          <div class="text-[10.5px] text-slate-600">Paid in 3 clear stages (40 / 30 / 30%)</div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-[#F5F3F6] border border-slate-200 border-l-4 border-l-gold">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Completion Time</div>
+          <div class="font-headline text-2xl font-bold text-navy mt-0.5">14 Weeks</div>
+          <div class="text-[10.5px] text-slate-600">From approval to full launch &amp; training</div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-[#F5F3F6] border border-slate-200 border-l-4 border-l-journal">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Free After-Launch Care</div>
+          <div class="font-headline text-2xl font-bold text-navy mt-0.5">2 Months</div>
+          <div class="text-[10.5px] text-slate-600">Bug fixes &amp; hands-on staff support</div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section class="space-y-2 avoid-break">
+        <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">1. Summary</h2>
+        <p class="text-slate-700">
+          This proposal covers the design, development, testing, and launch of one unified website and management system for NIETS. It brings all four NIETS programmes—<strong>Membership</strong>, <strong>JETS Journal</strong>, <strong>International Conference</strong>, and <strong>Trainings</strong>—under one roof, making everyday work simple for applicants, members, authors, reviewers, and administrators.
+        </p>
+        <p class="text-slate-700">
+          Every programme has its <strong>own dedicated administrator</strong> who sees and manages only their area, while the <strong>Super Administrator</strong> oversees the entire organisation, creates staff accounts, views combined reports, and protects institutional records.
+        </p>
+        <div class="p-3 rounded-lg bg-gold-soft/55 border border-gold/40 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+          <div>
+            <strong class="text-navy">Visual Prototype Included:</strong>
+            <span class="text-slate-700 ml-1">An interactive 11-screen preview has been prepared so the panel can see and click through every major page before work begins.</span>
+          </div>
+          <span class="font-mono text-[10px] font-semibold text-navy">Ready for Live Walkthrough</span>
+        </div>
+      </section>
+
+      <!-- What We Will Build -->
+      <section class="space-y-2.5 avoid-break">
+        <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">2. What Is Included in the System</h2>
+        <p class="text-slate-700">
+          Visitors enter through one main website (<span class="font-mono text-[11px]">www.niets.org</span>) and easily navigate to the service they need:
+        </p>
+
+        <table class="w-full text-left border-collapse text-[11.5px]">
+          <thead>
+            <tr class="bg-navy text-white">
+              <th class="py-2 px-3 font-semibold rounded-tl-md w-[25%]">Section</th>
+              <th class="py-2 px-3 font-semibold w-[51%]">What Users &amp; Staff Can Do</th>
+              <th class="py-2 px-3 font-semibold rounded-tr-md w-[24%]">Who Manages It</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 border border-slate-200">
+            <tr>
+              <td class="py-2 px-3 font-semibold text-navy">Main Website</td>
+              <td class="py-2 px-3 text-slate-700">Home page, About NIETS, News &amp; Updates, Contact form, and clear links into all four programmes.</td>
+              <td class="py-2 px-3 text-slate-600">Super Administrator</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="py-2 px-3 font-semibold text-membership">NIETS Membership</td>
+              <td class="py-2 px-3 text-slate-700">Apply and renew online, pay membership dues securely, browse the member directory, and download official certificates with a QR code.</td>
+              <td class="py-2 px-3 text-slate-600">Membership Admin</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-journal">JETS Journal</td>
+              <td class="py-2 px-3 text-slate-700">Submit research papers, run blind peer review, track progress step-by-step, make editorial decisions, and publish approved articles online.</td>
+              <td class="py-2 px-3 text-slate-600">Editor-in-Chief &amp; 4 Associate Editors</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="py-2 px-3 font-semibold text-conference">International Conference</td>
+              <td class="py-2 px-3 text-slate-700">Register and pay conference fees online, submit abstracts, view the event programme, and publish conference proceedings.</td>
+              <td class="py-2 px-3 text-slate-600">Conference Admin</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-trainings">Trainings</td>
+              <td class="py-2 px-3 text-slate-700">Browse courses and workshops, enrol and pay online, record participant attendance, and issue QR-verified completion certificates.</td>
+              <td class="py-2 px-3 text-slate-600">Trainings Admin</td>
+            </tr>
+            <tr class="bg-navy/5">
+              <td class="py-2 px-3 font-semibold text-navy">Overall Control &amp; Safety</td>
+              <td class="py-2 px-3 text-slate-700">Create or pause administrator accounts, view summary reports across all programmes, review activity history, and monitor daily backups.</td>
+              <td class="py-2 px-3 font-semibold text-navy">Super Administrator Only</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Plain-English Everyday Benefits -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-[10.5px]">
+          <div class="p-2.5 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy block mb-0.5">Fake-Proof Certificates</strong>
+            Anyone can scan a certificate's QR code with a phone to confirm in seconds that it is genuine.
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy block mb-0.5">Safe Online Payments</strong>
+            Members and attendees pay easily with Nigerian bank cards or transfers and get instant receipts.
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy block mb-0.5">Automatic Backups</strong>
+            Records are copied safely every day so important member and journal history is never lost.
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy block mb-0.5">Works on Any Phone</strong>
+            Every page adjusts cleanly for mobile phones, tablets, and office computers.
+          </div>
+        </div>
+      </section>
+
+      <!-- How Separate Accounts Work (Very clear for non-tech readers!) -->
+      <section class="p-4 rounded-xl bg-slate-50 border border-slate-200 avoid-break">
+        <h3 class="font-bold text-sm text-navy mb-2">How Access Levels Work (Simple Overview)</h3>
+        <div class="grid grid-cols-3 gap-3 text-[11px]">
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <div class="font-bold text-navy">👑 Super Administrator</div>
+            <p class="text-slate-600 mt-1">Sees all four platforms, creates local admin accounts, checks reports, and adjusts settings.</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <div class="font-bold text-navy">🛡️ Platform Administrators</div>
+            <p class="text-slate-600 mt-1">Four separate logins (Membership, JETS, Conference, Trainings). Each manages <em>only</em> their own platform.</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <div class="font-bold text-navy">👤 Applicants &amp; Users</div>
+            <p class="text-slate-600 mt-1">Create an account to join NIETS, submit a paper, register for events, or download certificates.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="pt-2 border-t border-slate-200 flex justify-between text-[10px] text-slate-400 font-mono">
+        <span>NIETS Website Proposal and Quotation · Abdulrasheed Salihu Yusuf</span>
+        <span>Page 1 of 3</span>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div class="page-break"></div>
+    <div class="px-9 py-6 space-y-5 text-[12.5px] leading-relaxed">
+
+      <!-- JETS Workflow -->
+      <section class="space-y-3 avoid-break">
+        <div class="flex items-end justify-between border-b border-slate-200 pb-1">
+          <h2 class="font-headline text-lg font-bold text-navy">3. How the JETS Journal Works</h2>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-journal-bg text-journal font-semibold">FOLLOWS GLOBAL STANDARDS</span>
+        </div>
+
+        <p class="text-slate-700">
+          To give JETS maximum academic credibility and reliability, it will run on <strong>Open Journal Systems (OJS)</strong>—trusted free software used by more than 40,000 academic journals worldwide. It will be customised with NIETS colours and logos and set up for <strong>double-anonymous peer review</strong> (where authors and reviewers do not see each other's names), following recognised <strong>COPE and ICMJE</strong> publishing guidelines.
+        </p>
+
+        <!-- 7-Stage Visual Flow -->
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[9.5px] avoid-break">
+          <div class="p-2 rounded-md bg-membership-bg/60 border border-membership/25">
+            <div class="font-bold text-navy">1. Submitted</div>
+            <div class="text-slate-600 mt-0.5">Author uploads paper &amp; gets ID number</div>
+          </div>
+          <div class="p-2 rounded-md bg-journal-bg/70 border border-journal/25">
+            <div class="font-bold text-navy">2. Screened</div>
+            <div class="text-slate-600 mt-0.5">Editor-in-Chief checks quality &amp; ethics</div>
+          </div>
+          <div class="p-2 rounded-md bg-amber-100/80 border border-amber-300">
+            <div class="font-bold text-navy">3. Assigned</div>
+            <div class="text-slate-600 mt-0.5">Sent to one of 4 Associate Editors</div>
+          </div>
+          <div class="p-2 rounded-md bg-trainings-bg/70 border border-trainings/25">
+            <div class="font-bold text-navy">4. Under Review</div>
+            <div class="text-slate-600 mt-0.5">2+ reviewers invited (21-day deadline)</div>
+          </div>
+          <div class="p-2 rounded-md bg-teal-100/80 border border-teal-300">
+            <div class="font-bold text-navy">5. Reviews In</div>
+            <div class="text-slate-600 mt-0.5">Associate Editor checks feedback</div>
+          </div>
+          <div class="p-2 rounded-md bg-sky-100/80 border border-sky-300">
+            <div class="font-bold text-navy">6. Decided</div>
+            <div class="text-slate-600 mt-0.5">Editor-in-Chief: Accept, Revise or Reject</div>
+          </div>
+          <div class="p-2 rounded-md bg-navy text-white">
+            <div class="font-bold text-gold">7. Published</div>
+            <div class="text-white/85 mt-0.5">Formatted &amp; posted online</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+          <div>
+            <strong class="text-navy">Clear Communication &amp; Numbering:</strong>
+            Every paper receives a unique number (for example, <span class="font-mono font-semibold">JETS-2026-001</span>). Authors, editors, and reviewers message directly inside the system and receive automatic email alerts and deadline reminders.
+          </div>
+          <div>
+            <strong class="text-navy">Prototype vs. Live Journal:</strong>
+            The JETS pages in the prototype show the exact workflow in NIETS styling. In the live system, the trusted journal software will be styled to match NIETS branding—keeping it easy to maintain and safe to update for years to come.
+          </div>
+        </div>
+      </section>
+
+      <!-- Safety & Sign-In Plain English -->
+      <section class="space-y-2 avoid-break">
+        <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">4. Security, Privacy &amp; Ease of Sign-In</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11.5px] text-slate-700">
+          <div class="p-3.5 rounded-lg border border-slate-200">
+            <h3 class="font-bold text-navy text-xs mb-1">Simple, Safe Sign-In</h3>
+            One account works across the main website, Membership, Conference, and Trainings—and each administrator is restricted to their own section only. Because the academic journal runs on its own specialist software, it uses a separate linked login by default (an optional combined single-login upgrade is listed on page 3).
+          </div>
+          <div class="p-3.5 rounded-lg border border-slate-200">
+            <h3 class="font-bold text-navy text-xs mb-1">Keeping NIETS Records Safe</h3>
+            The site uses secure encrypted connections (the browser padlock icon), protected passwords, automatic daily backups kept for 30 days, and a permanent activity history showing which administrator approved a member, updated a setting, or issued a certificate.
+          </div>
+        </div>
+      </section>
+
+      <!-- About the Developer -->
+      <section class="space-y-2.5 avoid-break">
+        <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">5. About Me &amp; Track Record</h2>
+        <p class="text-slate-700">
+          I am <strong>Abdulrasheed Salihu Yusuf</strong>, a software developer and data analyst experienced in building dependable websites, mobile apps, and reporting systems for organisations in Nigeria and the United States.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11.5px]">
+          <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy">Stryve AI (United States)</strong>
+            <div class="text-slate-600 text-[11px]">Full Stack Web Engineer — building complete web applications from design to live launch.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy">Blue Chip Technologies (Nigeria)</strong>
+            <div class="text-slate-600 text-[11px]">Data Analyst — turning large records into clear, accurate management reports.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy">Horent (Live on Google Play)</strong>
+            <div class="text-slate-600 text-[11px]">Designed and built a booking app for verified short-stay apartments in Kano, Nigeria.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <strong class="text-navy">Avisafe &amp; Independent Projects</strong>
+            <div class="text-slate-600 text-[11px]">Early poultry disease detection tool, plus custom websites and smart tools for various clients.</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-[11.5px] pt-0.5">
+          <span class="font-semibold text-slate-600">View my profiles:</span>
+          <a href="https://www.linkedin.com/in/abdulrasheed-salihu-yusuf-7710892a6/" target="_blank" class="inline-flex items-center gap-1 font-semibold text-membership underline">LinkedIn — Abdulrasheed Salihu Yusuf</a>
+          <span class="text-slate-300">·</span>
+          <a href="https://github.com/sabdulrasheed2804-design" target="_blank" class="inline-flex items-center gap-1 font-semibold text-navy underline">GitHub — sabdulrasheed2804-design</a>
+        </div>
+      </section>
+
+      <!-- Visual 14-Week Delivery Timeline -->
+      <section class="space-y-2.5 avoid-break">
+        <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">6. Delivery Schedule (14 Weeks)</h2>
+        <p class="text-[11.5px] text-slate-600">Work is broken into five manageable stages so NIETS can review progress regularly:</p>
+        <div class="space-y-2 text-[11px]">
+          <div class="grid grid-cols-12 items-center gap-2">
+            <div class="col-span-4 font-semibold text-navy">Stage 1 · Weeks 1–2</div>
+            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+              <div class="bg-navy h-full rounded-full" style="width:14.3%"></div>
+              <span class="ml-2 text-slate-700 font-medium">Final requirements &amp; design approval</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 items-center gap-2">
+            <div class="col-span-4 font-semibold text-membership">Stage 2 · Weeks 3–6</div>
+            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+              <div style="width:14.3%"></div>
+              <div class="bg-membership h-full rounded-full" style="width:28.6%"></div>
+              <span class="ml-2 text-slate-700 font-medium truncate">Main website, logins, Super Admin &amp; Membership</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 items-center gap-2">
+            <div class="col-span-4 font-semibold text-conference">Stage 3 · Weeks 7–9</div>
+            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+              <div style="width:42.9%"></div>
+              <div class="bg-conference h-full rounded-full" style="width:21.4%"></div>
+              <span class="ml-2 text-slate-700 font-medium truncate">Conference, Trainings &amp; QR certificates</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 items-center gap-2">
+            <div class="col-span-4 font-semibold text-journal">Stage 4 · Weeks 10–12</div>
+            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+              <div style="width:64.3%"></div>
+              <div class="bg-journal h-full rounded-full" style="width:21.4%"></div>
+              <span class="ml-2 text-slate-700 font-medium truncate">JETS Journal setup &amp; NIETS branding</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 items-center gap-2">
+            <div class="col-span-4 font-semibold text-navy">Stage 5 · Weeks 13–14</div>
+            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+              <div style="width:85.7%"></div>
+              <div class="bg-gold h-full rounded-full" style="width:14.3%"></div>
+            </div>
+          </div>
+          <div class="text-right text-[10px] text-slate-600 -mt-1">Stage 5: Full testing, going live, backup check &amp; staff training</div>
+        </div>
+      </section>
+
+      <div class="pt-2 border-t border-slate-200 flex justify-between text-[10px] text-slate-400 font-mono">
+        <span>NIETS Website Proposal and Quotation · Abdulrasheed Salihu Yusuf</span>
+        <span>Page 2 of 3</span>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <div class="page-break"></div>
+    <div class="px-9 py-6 space-y-5 text-[12.5px] leading-relaxed">
+
+      <!-- Core Quotation -->
+      <section class="space-y-3 avoid-break">
+        <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">7. Cost Breakdown (Quotation)</h2>
+        <table class="w-full text-left border-collapse text-[12px]">
+          <thead>
+            <tr class="bg-navy text-white">
+              <th class="py-2.5 px-4 font-semibold rounded-tl-md">What You Get</th>
+              <th class="py-2.5 px-4 font-semibold">Included Features</th>
+              <th class="py-2.5 px-4 font-semibold text-right rounded-tr-md">Cost (₦)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 border border-slate-200">
+            <tr>
+              <td class="py-2.5 px-4 font-semibold text-navy">Main Website</td>
+              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Home, About, News &amp; Updates, Contact, mobile-ready layout</td>
+              <td class="py-2.5 px-4 text-right font-mono">300,000</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="py-2.5 px-4 font-semibold text-membership">NIETS Membership</td>
+              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Registration, renewals, dues payment, directory &amp; QR certificates</td>
+              <td class="py-2.5 px-4 text-right font-mono">450,000</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-semibold text-journal">JETS Journal</td>
+              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Academic journal setup, blind peer review &amp; NIETS design theme</td>
+              <td class="py-2.5 px-4 text-right font-mono">700,000</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="py-2.5 px-4 font-semibold text-conference">International Conference</td>
+              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Registration, fees, abstracts, programme &amp; proceedings</td>
+              <td class="py-2.5 px-4 text-right font-mono">500,000</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-semibold text-trainings">Trainings Portal</td>
+              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Course sign-up, fees, attendance tracking &amp; QR certificates</td>
+              <td class="py-2.5 px-4 text-right font-mono">400,000</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="py-2.5 px-4 font-semibold text-navy">Sign-In, Roles &amp; Super Admin</td>
+              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Separate admin accounts, summary reports, activity history &amp; backups</td>
+              <td class="py-2.5 px-4 text-right font-mono">300,000</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-semibold text-navy">Testing, Launch &amp; Training</td>
+              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Quality checks, live setup &amp; practical training for all NIETS admins</td>
+              <td class="py-2.5 px-4 text-right font-mono">150,000</td>
+            </tr>
+            <tr class="bg-navy text-white font-bold">
+              <td class="py-3 px-4 rounded-bl-md" colspan="2">Total Project Cost</td>
+              <td class="py-3 px-4 text-right font-mono text-[15px] text-gold rounded-br-md">₦2,800,000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Payment Schedule Cards -->
+        <div class="grid grid-cols-3 gap-3 text-center pt-1">
+          <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">1st Payment · Start</div>
+            <div class="font-headline text-lg font-bold text-navy">₦1,120,000</div>
+            <div class="text-[10.5px] text-slate-600">40% when accepted</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">2nd Payment · Week 7</div>
+            <div class="font-headline text-lg font-bold text-navy">₦840,000</div>
+            <div class="text-[10.5px] text-slate-600">30% after first live review</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Final Payment · Launch</div>
+            <div class="font-headline text-lg font-bold text-navy">₦840,000</div>
+            <div class="text-[10.5px] text-slate-600">30% when handed over live</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Optional Extras -->
+      <section class="space-y-2 avoid-break">
+        <h3 class="font-bold text-sm text-navy">Optional Extras (Only If Requested Later)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+          <div class="p-3 rounded-lg border border-dashed border-slate-300 bg-slate-50/70">
+            <div class="flex justify-between font-bold text-navy">
+              <span>Single Combined Login for JETS</span>
+              <span class="font-mono">+₦250,000</span>
+            </div>
+            <p class="text-slate-600 mt-0.5">Allows users to move straight into the journal without signing in a second time (adds about 2 weeks).</p>
+          </div>
+          <div class="p-3 rounded-lg border border-dashed border-slate-300 bg-slate-50/70">
+            <div class="flex justify-between font-bold text-navy">
+              <span>Importing Old Records</span>
+              <span class="font-mono">Quoted by size</span>
+            </div>
+            <p class="text-slate-600 mt-0.5">Cleaning and uploading past member spreadsheets or previously published PDF articles into the new site.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Terms & Support -->
+      <section class="space-y-2 avoid-break">
+        <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">8. Terms, Exclusions &amp; Ongoing Support</h2>
+        <ul class="space-y-1.5 text-[11.5px] text-slate-700 list-disc pl-5">
+          <li><strong>Costs Paid Directly by NIETS (Not Included Above):</strong> Website name (<span class="font-mono">www.niets.org</span>), web hosting service, official email accounts, payment company transaction charges, SMS alerts, plagiarism-checking subscriptions, and official article ID (DOI) fees. Paying these directly keeps full ownership in NIETS's name.</li>
+          <li><strong>Materials from NIETS:</strong> NIETS provides the official logo, approved write-ups, photos, fee prices, and any existing member or article records during Weeks 1–2.</li>
+          <li><strong>After-Launch Support:</strong> Includes <strong>2 months of free bug fixes</strong> after going live. Optional ongoing care at <strong>₦35,000 per month</strong> covers monitoring, checking backups, security updates, and minor fixes (major new features or regular content posting are quoted separately).</li>
+          <li><strong>Full Ownership:</strong> Once final payment is complete, NIETS owns 100% of all data and custom work created for the project. Free open-source tools (such as the journal software) keep their standard public licences.</li>
+          <li><strong>Changes &amp; Validity:</strong> Any new feature outside this list is discussed and priced in writing before work starts. This quotation stays valid for <strong>30 days</strong> from 25 December 2026.</li>
+        </ul>
+      </section>
+
+      <!-- Acceptance & Contact -->
+      <section class="bg-navy text-white rounded-xl p-5 avoid-break">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-7 space-y-1.5">
+            <div class="font-mono text-[10px] text-gold uppercase tracking-widest font-semibold">Next Steps</div>
+            <h2 class="font-headline text-xl font-bold">Ready to Walk the Panel Through the Demo</h2>
+            <p class="text-[11.5px] text-navy-muted leading-relaxed">
+              I would be glad to present the live, clickable 11-screen preview to the committee—showing how members apply, how certificates are verified with a phone camera, how JETS papers move from submission to publication, and how the Super Administrator stays in full control.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+              <a href="https://www.linkedin.com/in/abdulrasheed-salihu-yusuf-7710892a6/" target="_blank" class="text-gold underline font-semibold">LinkedIn Profile</a>
+              <a href="https://github.com/sabdulrasheed2804-design" target="_blank" class="text-gold underline font-semibold">GitHub Portfolio</a>
+            </div>
+          </div>
+          <div class="md:col-span-5 bg-navy-soft/80 rounded-lg p-3.5 border border-white/10 text-[11px] space-y-1">
+            <div class="font-bold text-white text-xs">Abdulrasheed Salihu Yusuf</div>
+            <div class="font-mono text-gold">09060664394</div>
+            <div class="font-mono text-navy-muted">sabdulrasheed2804@gmail.com</div>
+            <div class="pt-2 mt-2 border-t border-white/10 text-[10px] text-navy-muted">
+              Accepted by (NIETS): ______________________<br>
+              Date: ______________________
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="pt-2 border-t border-slate-200 flex justify-between text-[10px] text-slate-400 font-mono">
+        <span>NIETS Website Proposal and Quotation · Abdulrasheed Salihu Yusuf</span>
+        <span>Page 3 of 3</span>
+      </div>
+    </div>
+
+  </article>
+</body>
+</html>

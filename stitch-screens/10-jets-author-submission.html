@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JETS Author Submission &amp; Tracking | NIETS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navy': '#0B1F3A',
+            'navy-muted': '#B5C7EA',
+            'gold': '#C9A227',
+            'journal': '#006D30',
+            'journal-container': '#C5FFCA',
+            'on-journal-container': '#00210A',
+            'light-surface': '#FBF9FB',
+            'light-surface-container-low': '#F5F3F6',
+            'light-surface-container': '#EFEDF0',
+            'light-on-surface': '#1B1B1E',
+            'light-on-surface-variant': '#44474D',
+            'light-outline-variant': '#C4C6CE',
+          },
+          fontFamily: {
+            'headline': ['"Playfair Display"', 'serif'],
+            'body': ['"Raleway"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;vertical-align:middle;}</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <header class="bg-white border-b-2 border-journal sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
+          <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+          <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
+        </svg>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-lg font-bold text-navy leading-none">JETS Journal</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-journal-container text-on-journal-container uppercase">Author Portal</span>
+          </div>
+          <p class="text-xs text-light-on-surface-variant">Double-Anonymous Peer Review · Academic Journal System</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-2 text-sm font-semibold">
+        <a href="10-jets-author-submission.html" class="px-3 py-1.5 rounded-lg bg-journal-container text-on-journal-container">My Manuscripts</a>
+        <a href="02-jets-eic-dashboard.html" class="px-3 py-1.5 rounded-lg text-light-on-surface-variant hover:text-navy">EIC View</a>
+        <a href="03-jets-manuscript-detail.html" class="px-3 py-1.5 rounded-lg text-light-on-surface-variant hover:text-navy">Sample Detail</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:block text-right">
+          <div class="text-xs font-bold text-navy">Dr. Chinedu Okafor</div>
+          <div class="text-[11px] text-light-on-surface-variant">Corresponding Author</div>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-journal text-white font-bold text-xs flex items-center justify-center">CO</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-5 py-8 space-y-6">
+
+    <!-- Top Notice -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="font-mono text-xs text-journal font-semibold mb-1">FOLLOWS GLOBAL ACADEMIC GUIDELINES (COPE &amp; ICMJE)</div>
+        <h1 class="font-headline text-3xl font-bold text-navy">Submit &amp; Track Your Manuscript</h1>
+        <p class="text-sm text-light-on-surface-variant mt-1">Follow every stage of our 7-step double-anonymous editorial workflow from initial submission to publication.</p>
+      </div>
+      <div class="text-xs font-semibold px-3 py-2 rounded-lg bg-journal-container/70 text-on-journal-container flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">schedule</span>
+        21-Day Review Goal · At Least 2 Independent Reviewers
+      </div>
+    </div>
+
+    <!-- Active Manuscript 7-Stage Tracker Card -->
+    <section class="bg-white rounded-xl border border-light-outline-variant p-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-light-surface-container">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-navy text-white">JETS-2026-001</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Status: Under Review</span>
+            <span class="text-xs text-light-on-surface-variant font-mono">12 days remaining in 21-day window</span>
+          </div>
+          <h2 class="font-headline text-xl font-semibold text-navy mt-2">Machine Learning Optimization of Solar-Hybrid Microgrids in Northern Nigeria</h2>
+        </div>
+        <a href="03-jets-manuscript-detail.html" class="px-3.5 py-2 rounded-lg border border-light-outline-variant text-xs font-semibold text-navy hover:border-navy shrink-0">View Full Record →</a>
+      </div>
+
+      <!-- 7-Stage Editorial Workflow matching Diagram 1 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center">
+        <div class="p-2.5 rounded-lg bg-journal-container/60 border border-journal/30">
+          <div class="w-6 h-6 mx-auto rounded-full bg-journal text-white text-xs font-bold flex items-center justify-center">✓</div>
+          <div class="text-[11px] font-bold text-navy mt-1.5">1. Submitted</div>
+          <div class="text-[10px] text-light-on-surface-variant font-mono">02 Dec</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-journal-container/60 border border-journal/30">
+          <div class="w-6 h-6 mx-auto rounded-full bg-journal text-white text-xs font-bold flex items-center justify-center">✓</div>
+          <div class="text-[11px] font-bold text-navy mt-1.5">2. Screened</div>
+          <div class="text-[10px] text-light-on-surface-variant font-mono">05 Dec · EIC</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-journal-container/60 border border-journal/30">
+          <div class="w-6 h-6 mx-auto rounded-full bg-journal text-white text-xs font-bold flex items-center justify-center">✓</div>
+          <div class="text-[11px] font-bold text-navy mt-1.5">3. Assigned</div>
+          <div class="text-[10px] text-light-on-surface-variant font-mono">07 Dec · AE 2</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-purple-100 border-2 border-purple-600">
+          <div class="w-6 h-6 mx-auto rounded-full bg-purple-700 text-white text-xs font-bold flex items-center justify-center">4</div>
+          <div class="text-[11px] font-bold text-purple-900 mt-1.5">Under Review</div>
+          <div class="text-[10px] text-purple-700 font-mono">2 Reviewers</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 opacity-70">
+          <div class="w-6 h-6 mx-auto rounded-full bg-light-surface-container text-light-on-surface-variant text-xs font-bold flex items-center justify-center">5</div>
+          <div class="text-[11px] font-semibold text-light-on-surface-variant mt-1.5">Reviews Recv'd</div>
+          <div class="text-[10px] text-light-on-surface-variant">AE evaluates</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 opacity-70">
+          <div class="w-6 h-6 mx-auto rounded-full bg-light-surface-container text-light-on-surface-variant text-xs font-bold flex items-center justify-center">6</div>
+          <div class="text-[11px] font-semibold text-light-on-surface-variant mt-1.5">Decided</div>
+          <div class="text-[10px] text-light-on-surface-variant">EIC final</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 opacity-70">
+          <div class="w-6 h-6 mx-auto rounded-full bg-light-surface-container text-light-on-surface-variant text-xs font-bold flex items-center justify-center">7</div>
+          <div class="text-[11px] font-semibold text-light-on-surface-variant mt-1.5">Published</div>
+          <div class="text-[10px] text-light-on-surface-variant">Copyedit &amp; live</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: New Manuscript Form + Messages -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left 7 Cols: New Double-Anonymous Submission Form -->
+      <section class="lg:col-span-7 bg-white rounded-xl border border-light-outline-variant p-6">
+        <h2 class="font-headline text-xl font-semibold text-navy">Submit a New Manuscript</h2>
+        <p class="text-xs text-light-on-surface-variant mt-0.5 mb-5">A unique manuscript ID (e.g. <span class="font-mono text-navy">JETS-2026-008</span>) is assigned immediately upon upload.</p>
+
+        <form onsubmit="submitManuscript(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Manuscript Title</label>
+            <input required type="text" placeholder="Enter concise academic title..." class="w-full rounded-lg border-light-outline-variant text-sm focus:border-journal focus:ring-journal">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Research Track / Section</label>
+              <select class="w-full rounded-lg border-light-outline-variant text-sm focus:border-journal focus:ring-journal">
+                <option>Civil &amp; Environmental Engineering</option>
+                <option>Electrical &amp; Renewable Energy</option>
+                <option>Computer Science &amp; AI</option>
+                <option>Mechanical &amp; Materials Science</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Keywords</label>
+              <input type="text" placeholder="e.g. concrete, pozzolan, sustainability" class="w-full rounded-lg border-light-outline-variant text-sm focus:border-journal focus:ring-journal">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Abstract (200–300 words)</label>
+            <textarea rows="3" placeholder="Provide background, methodology, key results, and conclusion..." class="w-full rounded-lg border-light-outline-variant text-sm focus:border-journal focus:ring-journal"></textarea>
+          </div>
+
+          <!-- Blinded Manuscript Upload Box -->
+          <div class="border-2 border-dashed border-journal/40 bg-journal-container/20 rounded-xl p-5 text-center">
+            <span class="material-symbols-outlined text-3xl text-journal">upload_file</span>
+            <div class="text-sm font-semibold text-navy mt-1">Upload Blinded Manuscript (PDF / DOCX)</div>
+            <p class="text-xs text-light-on-surface-variant mt-0.5">Remove author names &amp; affiliations for double-anonymous peer review (max 15 MB).</p>
+            <button type="button" onclick="alert('Demo: File picker opens for blinded manuscript + separate title page.')" class="mt-3 px-4 py-1.5 rounded-lg bg-white border border-journal text-journal text-xs font-semibold hover:bg-journal hover:text-white transition">Select File</button>
+          </div>
+
+          <!-- Ethics & COPE Declarations -->
+          <div class="space-y-2 text-xs text-light-on-surface-variant bg-light-surface-container-low p-4 rounded-lg">
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input required type="checkbox" checked class="mt-0.5 rounded border-light-outline-variant text-journal focus:ring-journal">
+              <span>I confirm this manuscript is original, unpublished, and complies with <strong>COPE &amp; ICMJE</strong> ethical guidelines.</span>
+            </label>
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input required type="checkbox" checked class="mt-0.5 rounded border-light-outline-variant text-journal focus:ring-journal">
+              <span>Author identities have been removed from the manuscript file to preserve <strong>double-anonymous review</strong>.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-lg bg-journal text-white font-semibold text-sm hover:opacity-95 transition">Submit Manuscript &amp; Generate Tracking ID</button>
+          <div id="submit-confirm" class="hidden p-3 rounded-lg bg-journal-container text-on-journal-container text-xs font-semibold">
+            ✓ Manuscript received! Assigned Tracking Number: <span class="font-mono">JETS-2026-008</span>. Confirmation email sent to your inbox.
+          </div>
+        </form>
+      </section>
+
+      <!-- Right 5 Cols: Stakeholder Communication Thread -->
+      <section class="lg:col-span-5 bg-white rounded-xl border border-light-outline-variant p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="font-headline text-xl font-semibold text-navy">Editorial Messages</h2>
+            <p class="text-xs text-light-on-surface-variant">In-system thread + instant email notifications</p>
+          </div>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-light-surface-container text-navy">JETS-2026-001</span>
+        </div>
+
+        <div class="flex-1 space-y-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-surface-container">
+            <div class="flex justify-between font-semibold text-navy mb-1">
+              <span>Editor-in-Chief Office</span>
+              <span class="font-mono text-[10px] text-light-on-surface-variant">05 Dec · 10:14</span>
+            </div>
+            <p class="text-light-on-surface-variant leading-relaxed">Initial scope, ethics, and plagiarism screening passed (Similarity Index: 7%). Your manuscript has been forwarded to an Associate Editor.</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-journal-container/35 border border-journal/20">
+            <div class="flex justify-between font-semibold text-on-journal-container mb-1">
+              <span>Associate Editor 2 (Blinded)</span>
+              <span class="font-mono text-[10px] text-journal">08 Dec · 16:40</span>
+            </div>
+            <p class="text-light-on-surface-variant leading-relaxed">Two independent reviewers have accepted the double-anonymous invitation. Expected review completion date: <strong>29 December 2026</strong>.</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-navy text-white">
+            <div class="flex justify-between font-semibold mb-1">
+              <span>You (Author)</span>
+              <span class="font-mono text-[10px] text-navy-muted">09 Dec · 08:22</span>
+            </div>
+            <p class="text-navy-muted leading-relaxed">Thank you for the update. Looking forward to the reviewers' constructive feedback.</p>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('Demo: Message posted and emailed to Associate Editor.');" class="mt-4 pt-4 border-t border-light-surface-container flex gap-2">
+          <input type="text" placeholder="Write a message to the editor..." class="flex-1 rounded-lg border-light-outline-variant text-xs focus:border-journal focus:ring-journal">
+          <button class="px-3.5 py-2 rounded-lg bg-navy text-white text-xs font-semibold hover:opacity-90">Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function submitManuscript(e) {
+      e.preventDefault();
+      document.getElementById('submit-confirm').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Administrator Console | NIETS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navy': '#0B1F3A',
+            'on-navy': '#FFFFFF',
+            'navy-soft': '#1F314D',
+            'navy-muted': '#B5C7EA',
+            'gold': '#C9A227',
+            'on-gold': '#0B1F3A',
+            'gold-container': '#FFEFCE',
+            'on-gold-container': '#3D2E00',
+            'membership': '#2151DA',
+            'membership-container': '#DCE1FF',
+            'on-membership-container': '#001551',
+            'journal': '#006D30',
+            'journal-container': '#C5FFCA',
+            'on-journal-container': '#00210A',
+            'conference': '#AC3400',
+            'conference-container': '#FFDBD0',
+            'on-conference-container': '#390C00',
+            'trainings': '#7331DF',
+            'trainings-container': '#EBDDFF',
+            'on-trainings-container': '#250059',
+            'light-surface': '#FBF9FB',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3F6',
+            'light-surface-container': '#EFEDF0',
+            'light-surface-container-high': '#E9E7EA',
+            'light-on-surface': '#1B1B1E',
+            'light-on-surface-variant': '#44474D',
+            'light-outline': '#75777E',
+            'light-outline-variant': '#C4C6CE',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'body': ['"Raleway"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; overflow:hidden; white-space:nowrap; vertical-align:middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-navy text-white border-b border-navy-soft sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="01-niets-homepage.html" class="flex items-center gap-3 group">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
+            <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+            <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-headline text-lg font-bold tracking-tight leading-none">NIETS Central</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gold text-navy leading-none">SUPER ADMIN</span>
+            </div>
+            <p class="text-xs text-navy-muted leading-tight mt-0.5">Unified Platform Governance &amp; System Control</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+        <button data-tab="overview" class="tab-btn px-3 py-1.5 rounded-lg bg-navy-soft text-white border border-gold/40">Overview</button>
+        <button data-tab="admins" class="tab-btn px-3 py-1.5 rounded-lg text-navy-muted hover:text-white hover:bg-navy-soft/70 transition">Local Admins</button>
+        <button data-tab="reports" class="tab-btn px-3 py-1.5 rounded-lg text-navy-muted hover:text-white hover:bg-navy-soft/70 transition">Summary Reports</button>
+        <button data-tab="security" class="tab-btn px-3 py-1.5 rounded-lg text-navy-muted hover:text-white hover:bg-navy-soft/70 transition">Backups &amp; Safety</button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:block text-right">
+          <div class="text-xs font-bold leading-tight">Super Administrator</div>
+          <div class="text-[11px] text-navy-muted">Full System Control</div>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-gold text-navy font-bold text-sm flex items-center justify-center ring-2 ring-gold/40">SA</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-5 py-8 space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-light-on-surface-variant mb-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          ALL 4 PLATFORMS ONLINE · RECORDS BACKED UP DAILY
+        </div>
+        <h1 class="font-headline text-3xl md:text-4xl font-bold text-navy">System-Wide Control &amp; Oversight</h1>
+        <p class="text-sm md:text-[15px] text-light-on-surface-variant mt-1">Create staff administrator accounts, monitor all four programmes, confirm daily backups, and review activity history.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button onclick="openModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gold text-navy font-semibold text-sm hover:brightness-95 transition shadow-sm">
+          <span class="material-symbols-outlined text-lg">person_add</span>
+          Create Local Admin Account
+        </button>
+        <button onclick="alert('Demo: Executive Q4 2026 PDF summary prepared across Membership, JETS, Conference & Trainings.')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-light-outline-variant text-navy font-semibold text-sm hover:border-navy transition">
+          <span class="material-symbols-outlined text-lg">download</span>
+          Export Executive Report
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Independent Platform KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="09-membership-admin-dashboard.html" class="group bg-white rounded-xl border border-light-outline-variant border-t-4 border-t-membership p-5 hover:border-navy transition">
+        <div class="flex items-start justify-between gap-2">
+          <div class="w-10 h-10 rounded-lg bg-membership-container text-on-membership-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">groups</span>
+          </div>
+          <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-membership-container text-on-membership-container">MEMBERSHIP</span>
+        </div>
+        <div class="mt-4">
+          <div class="font-headline text-2xl font-bold text-navy tabular-nums">1,428</div>
+          <div class="text-xs font-semibold text-light-on-surface-variant mt-0.5">Active Members &amp; Fellows</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-light-surface-container flex items-center justify-between text-xs">
+          <span class="text-emerald-700 font-semibold">+84 renewals (Q4)</span>
+          <span class="font-mono font-semibold text-navy">₦18.6M</span>
+        </div>
+      </a>
+
+      <a href="02-jets-eic-dashboard.html" class="group bg-white rounded-xl border border-light-outline-variant border-t-4 border-t-journal p-5 hover:border-navy transition">
+        <div class="flex items-start justify-between gap-2">
+          <div class="w-10 h-10 rounded-lg bg-journal-container text-on-journal-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">menu_book</span>
+          </div>
+          <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-journal-container text-on-journal-container">JETS JOURNAL</span>
+        </div>
+        <div class="mt-4">
+          <div class="font-headline text-2xl font-bold text-navy tabular-nums">47</div>
+          <div class="text-xs font-semibold text-light-on-surface-variant mt-0.5">Active Manuscripts</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-light-surface-container flex items-center justify-between text-xs">
+          <span class="text-journal font-semibold">4 Editors · 12 in review</span>
+          <span class="font-mono font-semibold text-navy">21-day goal</span>
+        </div>
+      </a>
+
+      <a href="05-conference-portal.html" class="group bg-white rounded-xl border border-light-outline-variant border-t-4 border-t-conference p-5 hover:border-navy transition">
+        <div class="flex items-start justify-between gap-2">
+          <div class="w-10 h-10 rounded-lg bg-conference-container text-on-conference-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">event</span>
+          </div>
+          <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-conference-container text-on-conference-container">CONFERENCE</span>
+        </div>
+        <div class="mt-4">
+          <div class="font-headline text-2xl font-bold text-navy tabular-nums">612</div>
+          <div class="text-xs font-semibold text-light-on-surface-variant mt-0.5">Registered Delegates</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-light-surface-container flex items-center justify-between text-xs">
+          <span class="text-conference font-semibold">184 abstracts submitted</span>
+          <span class="font-mono font-semibold text-navy">₦24.5M</span>
+        </div>
+      </a>
+
+      <a href="06-trainings-portal.html" class="group bg-white rounded-xl border border-light-outline-variant border-t-4 border-t-trainings p-5 hover:border-navy transition">
+        <div class="flex items-start justify-between gap-2">
+          <div class="w-10 h-10 rounded-lg bg-trainings-container text-on-trainings-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">school</span>
+          </div>
+          <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-trainings-container text-on-trainings-container">TRAININGS</span>
+        </div>
+        <div class="mt-4">
+          <div class="font-headline text-2xl font-bold text-navy tabular-nums">389</div>
+          <div class="text-xs font-semibold text-light-on-surface-variant mt-0.5">Active Course Enrollees</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-light-surface-container flex items-center justify-between text-xs">
+          <span class="text-trainings font-semibold">214 QR certs issued</span>
+          <span class="font-mono font-semibold text-navy">₦9.2M</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Main 12-Col Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left 8 Columns: Local Admin Table + Revenue Chart -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Local Administrators RBAC Table -->
+        <section id="panel-admins" class="bg-white rounded-xl border border-light-outline-variant overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-light-surface-container-low/50">
+            <div>
+              <h2 class="font-headline text-xl font-semibold text-navy">Local Administrators &amp; Role Assignments</h2>
+              <p class="text-xs text-light-on-surface-variant mt-0.5">Each administrator can open and manage only their own assigned platform.</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-gold-container text-on-gold-container font-semibold">4 Active Admin Accounts</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-[11px] uppercase tracking-wider text-light-on-surface-variant bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="py-3 px-5 font-semibold">Administrator</th>
+                  <th class="py-3 px-4 font-semibold">Assigned Platform</th>
+                  <th class="py-3 px-4 font-semibold">Permission Scope</th>
+                  <th class="py-3 px-4 font-semibold">Last Active</th>
+                  <th class="py-3 px-4 font-semibold">Status</th>
+                  <th class="py-3 px-5 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tbody" class="divide-y divide-light-surface-container text-sm">
+                <tr class="hover:bg-light-surface-container-low/40 transition">
+                  <td class="py-3.5 px-5">
+                    <div class="font-semibold text-navy">Dr. Amina Bello</div>
+                    <div class="font-mono text-[11px] text-light-on-surface-variant">membership.admin@niets.org</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-membership-container text-on-membership-container">Membership</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-light-on-surface-variant">Approvals, Dues, Directory, QR Certs</td>
+                  <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">Today 13:42</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active</span></td>
+                  <td class="py-3.5 px-5 text-right space-x-2">
+                    <a href="09-membership-admin-dashboard.html" class="text-xs font-semibold text-membership hover:underline">Open</a>
+                    <button onclick="alert('Preview: A password reset and two-step verification link has been sent to membership.admin@niets.org')" class="text-xs font-semibold text-light-on-surface-variant hover:text-navy">Manage</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/40 transition">
+                  <td class="py-3.5 px-5">
+                    <div class="font-semibold text-navy">Prof. Ibrahim Musa</div>
+                    <div class="font-mono text-[11px] text-light-on-surface-variant">eic.jets@niets.org</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-journal-container text-on-journal-container">JETS Journal</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-light-on-surface-variant">EIC · Assign 4 Editors &amp; Final Decisions</td>
+                  <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">Today 11:18</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active</span></td>
+                  <td class="py-3.5 px-5 text-right space-x-2">
+                    <a href="02-jets-eic-dashboard.html" class="text-xs font-semibold text-journal hover:underline">Open</a>
+                    <button onclick="alert('Demo: Manage JETS Editor-in-Chief & 4 Associate Editor assignments.')" class="text-xs font-semibold text-light-on-surface-variant hover:text-navy">Manage</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/40 transition">
+                  <td class="py-3.5 px-5">
+                    <div class="font-semibold text-navy">Dr. Kolawole Ogunseye</div>
+                    <div class="font-mono text-[11px] text-light-on-surface-variant">conference.admin@niets.org</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-conference-container text-on-conference-container">Conference</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-light-on-surface-variant">Registrations, Abstracts, Proceedings</td>
+                  <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">24 Dec 2026</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active</span></td>
+                  <td class="py-3.5 px-5 text-right space-x-2">
+                    <a href="05-conference-portal.html" class="text-xs font-semibold text-conference hover:underline">Open</a>
+                    <button onclick="alert('Demo: Manage Conference Local Admin permissions.')" class="text-xs font-semibold text-light-on-surface-variant hover:text-navy">Manage</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/40 transition">
+                  <td class="py-3.5 px-5">
+                    <div class="font-semibold text-navy">Engr. Tunde Adeyemi</div>
+                    <div class="font-mono text-[11px] text-light-on-surface-variant">trainings.admin@niets.org</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-trainings-container text-on-trainings-container">Trainings</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-light-on-surface-variant">Courses, Attendance, QR Certificates</td>
+                  <td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">23 Dec 2026</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active</span></td>
+                  <td class="py-3.5 px-5 text-right space-x-2">
+                    <a href="06-trainings-portal.html" class="text-xs font-semibold text-trainings hover:underline">Open</a>
+                    <button onclick="alert('Demo: Manage Trainings Local Admin permissions.')" class="text-xs font-semibold text-light-on-surface-variant hover:text-navy">Manage</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-5 py-3 bg-light-surface-container-low/70 border-t border-light-outline-variant flex items-center gap-2 text-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-base text-navy">shield_lock</span>
+            <span><strong>Security Boundary:</strong> Local Administrators cannot view or edit records belonging to other platforms. All role changes are permanently logged.</span>
+          </div>
+        </section>
+
+        <!-- Cross-Platform Revenue & Activity Overview -->
+        <section id="panel-reports" class="bg-white rounded-xl border border-light-outline-variant p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="font-headline text-xl font-semibold text-navy">Cross-Platform Revenue &amp; Fee Collection</h2>
+              <p class="text-xs text-light-on-surface-variant">Confirmed online card &amp; transfer payments · Sample 2026 figures</p>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-light-on-surface-variant font-semibold">Total Collected</div>
+              <div class="font-mono text-xl font-semibold text-navy">₦52,300,000</div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-navy">NIETS International Conference (612 registrations)</span>
+                <span class="font-mono text-conference">₦24,500,000 (46.8%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-conference" style="width: 46.8%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-navy">NIETS Membership Dues &amp; Renewals (1,428 members)</span>
+                <span class="font-mono text-membership">₦18,600,000 (35.6%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-membership" style="width: 35.6%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-navy">Trainings &amp; Professional Workshops (389 enrollees)</span>
+                <span class="font-mono text-trainings">₦9,200,000 (17.6%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-trainings" style="width: 17.6%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-navy">JETS Journal (Open Access / Submission Pipeline)</span>
+                <span class="font-mono text-journal">47 Manuscripts · 4 Associate Editors</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden flex">
+                <div class="h-full bg-journal" style="width: 28%" title="Under Review"></div>
+                <div class="h-full bg-emerald-400" style="width: 22%" title="Published"></div>
+                <div class="h-full bg-amber-400" style="width: 15%" title="Initial Screening"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-light-surface-container text-center">
+            <div class="p-3 rounded-lg bg-light-surface-container-low">
+              <div class="font-mono text-base font-semibold text-navy">1,642</div>
+              <div class="text-[11px] text-light-on-surface-variant font-medium">QR Certificates Verified</div>
+            </div>
+            <div class="p-3 rounded-lg bg-light-surface-container-low">
+              <div class="font-mono text-base font-semibold text-navy">18.4 d</div>
+              <div class="text-[11px] text-light-on-surface-variant font-medium">Avg. JETS Review Time</div>
+            </div>
+            <div class="p-3 rounded-lg bg-light-surface-container-low">
+              <div class="font-mono text-base font-semibold text-emerald-700">99.98%</div>
+              <div class="text-[11px] text-light-on-surface-variant font-medium">Platform Uptime (90d)</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 4 Columns: Database Status + Audit Log -->
+      <div id="panel-security" class="lg:col-span-4 space-y-6">
+
+        <!-- Central Database & Backups -->
+        <section class="bg-navy text-white rounded-xl p-6 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="font-mono text-[11px] text-gold font-semibold uppercase tracking-wider">Central Database</div>
+              <h2 class="font-headline text-xl font-semibold mt-0.5">Storage &amp; Backup Health</h2>
+            </div>
+            <span class="w-9 h-9 rounded-lg bg-navy-soft text-gold flex items-center justify-center">
+              <span class="material-symbols-outlined">database</span>
+            </span>
+          </div>
+
+          <div class="space-y-2.5 text-sm bg-navy-soft/80 rounded-lg p-4 border border-white/10">
+            <div class="flex justify-between">
+              <span class="text-navy-muted">Last Automated Backup</span>
+              <span id="backup-time" class="font-mono text-xs text-white font-semibold">Today · 03:00 WAT</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-navy-muted">Backup Retention</span>
+              <span class="font-mono text-xs text-white">30 Daily · Encrypted</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-navy-muted">Integrity Check</span>
+              <span class="font-mono text-xs text-emerald-300 font-semibold">✓ Verified</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-navy-muted">Padlock Encryption &amp; Two-Step Login</span>
+              <span class="font-mono text-xs text-emerald-300 font-semibold">Active</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2.5">
+            <button id="backup-btn" onclick="runBackup()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-gold text-navy font-semibold text-xs hover:brightness-95 transition">
+              <span class="material-symbols-outlined text-base">cloud_upload</span>
+              Run Manual Backup
+            </button>
+            <button onclick="alert('Preview: Opens system settings for email alerts, payment setup, backup schedule, and login safety.')" class="py-2.5 px-3 rounded-lg border border-white/25 text-white font-semibold text-xs hover:bg-white/10 transition">
+              Settings
+            </button>
+          </div>
+        </section>
+
+        <!-- Security & Audit Log -->
+        <section class="bg-white rounded-xl border border-light-outline-variant p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-headline text-lg font-semibold text-navy">Recent Activity History</h2>
+            <span class="font-mono text-[11px] text-light-on-surface-variant">UP TO DATE</span>
+          </div>
+          <ul id="audit-list" class="space-y-3 text-xs">
+            <li class="flex gap-3 pb-3 border-b border-light-surface-container">
+              <span class="w-2 h-2 mt-1.5 rounded-full bg-membership shrink-0"></span>
+              <div>
+                <div class="font-semibold text-navy">QR Certificate Issued</div>
+                <div class="text-light-on-surface-variant">Membership Admin issued <span class="font-mono">NIETS-F-2026-0148</span></div>
+                <div class="font-mono text-[11px] text-light-outline mt-0.5">25 Dec 2026 · 13:42 WAT</div>
+              </div>
+            </li>
+            <li class="flex gap-3 pb-3 border-b border-light-surface-container">
+              <span class="w-2 h-2 mt-1.5 rounded-full bg-journal shrink-0"></span>
+              <div>
+                <div class="font-semibold text-navy">Associate Editor Assigned</div>
+                <div class="text-light-on-surface-variant">Prof. Musa assigned AE 2 to <span class="font-mono">JETS-2026-006</span></div>
+                <div class="font-mono text-[11px] text-light-outline mt-0.5">25 Dec 2026 · 11:18 WAT</div>
+              </div>
+            </li>
+            <li class="flex gap-3 pb-3 border-b border-light-surface-container">
+              <span class="w-2 h-2 mt-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+              <div>
+                <div class="font-semibold text-navy">Automated Database Backup</div>
+                <div class="text-light-on-surface-variant">Encrypted snapshot verified (412 MB)</div>
+                <div class="font-mono text-[11px] text-light-outline mt-0.5">25 Dec 2026 · 03:00 WAT</div>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-2 h-2 mt-1.5 rounded-full bg-conference shrink-0"></span>
+              <div>
+                <div class="font-semibold text-navy">Conference Payment Batch</div>
+                <div class="text-light-on-surface-variant">14 delegate payments confirmed automatically</div>
+                <div class="font-mono text-[11px] text-light-outline mt-0.5">24 Dec 2026 · 19:05 WAT</div>
+              </div>
+            </li>
+          </ul>
+          <a href="11-qr-certificate-verification.html" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-light-surface-container-low text-navy font-semibold text-xs hover:bg-light-surface-container transition">
+            <span class="material-symbols-outlined text-base">qr_code_scanner</span>
+            Open Certificate Verification Registry
+          </a>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Local Admin Modal -->
+  <div id="admin-modal" class="fixed inset-0 bg-navy/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" hidden>
+    <div class="bg-white rounded-xl border border-light-outline-variant max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h3 class="font-headline text-xl font-semibold text-navy">Create Local Admin Account</h3>
+          <p class="text-xs text-light-on-surface-variant mt-0.5">Restricts access strictly to the selected platform.</p>
+        </div>
+        <button onclick="closeModal()" class="text-light-on-surface-variant hover:text-navy">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form onsubmit="addAdmin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1">Full Name</label>
+          <input id="new-name" required type="text" placeholder="e.g. Dr. Fatima Yusuf" class="w-full rounded-lg border-light-outline-variant text-sm focus:border-navy focus:ring-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1">Official Email</label>
+          <input id="new-email" required type="email" placeholder="name@niets.org" class="w-full rounded-lg border-light-outline-variant text-sm focus:border-navy focus:ring-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1">Assign Independent Platform</label>
+          <select id="new-platform" class="w-full rounded-lg border-light-outline-variant text-sm focus:border-navy focus:ring-navy">
+            <option value="Membership">NIETS Membership</option>
+            <option value="JETS Journal">JETS Journal</option>
+            <option value="Conference">International Conference</option>
+            <option value="Trainings">Trainings</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border border-light-outline-variant text-sm font-semibold text-navy">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-gold text-navy text-sm font-semibold hover:brightness-95">Create &amp; Send Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bg-navy text-navy-muted text-xs py-5 px-5 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+      <span>NIETS Integrated Website &amp; Management System · Super Administrator Control Panel (Preview)</span>
+      <span class="font-mono">www.niets.org · Abuja Secretariat</span>
+    </div>
+  </footer>
+
+  <script>
+    function openModal() { document.getElementById('admin-modal').hidden = false; }
+    function closeModal() { document.getElementById('admin-modal').hidden = true; }
+
+    function runBackup() {
+      const btn = document.getElementById('backup-btn');
+      btn.textContent = 'Running snapshot...';
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('backup-time').textContent = 'Just now · 14:58 WAT';
+        btn.innerHTML = '<span class="material-symbols-outlined text-base">check_circle</span>Backup Verified';
+        const li = document.createElement('li');
+        li.className = 'flex gap-3 pb-3 border-b border-light-surface-container';
+        li.innerHTML = '<span class="w-2 h-2 mt-1.5 rounded-full bg-emerald-600 shrink-0"></span><div><div class="font-semibold text-navy">Manual Backup Completed</div><div class="text-light-on-surface-variant">Triggered by Super Administrator (414 MB)</div><div class="font-mono text-[11px] text-light-outline mt-0.5">Just now · Verified</div></div>';
+        document.getElementById('audit-list').prepend(li);
+      }, 900);
+    }
+
+    function addAdmin(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-name').value;
+      const email = document.getElementById('new-email').value;
+      const plat = document.getElementById('new-platform').value;
+      const badgeMap = {
+        'Membership': 'bg-membership-container text-on-membership-container',
+        'JETS Journal': 'bg-journal-container text-on-journal-container',
+        'Conference': 'bg-conference-container text-on-conference-container',
+        'Trainings': 'bg-trainings-container text-on-trainings-container'
+      };
+      const tr = document.createElement('tr');
+      tr.className = 'bg-gold-container/25 transition';
+      tr.innerHTML = `<td class="py-3.5 px-5"><div class="font-semibold text-navy">${name}</div><div class="font-mono text-[11px] text-light-on-surface-variant">${email}</div></td><td class="py-3.5 px-4"><span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold ${badgeMap[plat]}">${plat}</span></td><td class="py-3.5 px-4 text-xs text-light-on-surface-variant">Platform Admin (Awaiting first sign-in)</td><td class="py-3.5 px-4 font-mono text-xs text-light-on-surface-variant">Invited now</td><td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Invited</span></td><td class="py-3.5 px-5 text-right text-xs text-light-on-surface-variant font-semibold">Pending</td>`;
+      document.getElementById('admin-tbody').prepend(tr);
+      closeModal();
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
+

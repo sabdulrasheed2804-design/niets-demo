@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JETS Journal — Editor-in-Chief Dashboard | NIETS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5cd4b6c923050427===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#1F314D',
+        'navy-muted': '#B5C7EA',
+        'gold': '#C9A227',
+        'on-gold': '#0B1F3A',
+        'gold-container': '#FFEFCE',
+        'on-gold-container': '#3D2E00',
+        'membership': '#2151DA',
+        'on-membership': '#FFFFFF',
+        'membership-container': '#DCE1FF',
+        'on-membership-container': '#001551',
+        'journal': '#006D30',
+        'on-journal': '#FFFFFF',
+        'journal-container': '#C5FFCA',
+        'on-journal-container': '#00210A',
+        'conference': '#AC3400',
+        'on-conference': '#FFFFFF',
+        'conference-container': '#FFDBD0',
+        'on-conference-container': '#390C00',
+        'trainings': '#7331DF',
+        'on-trainings': '#FFFFFF',
+        'trainings-container': '#EBDDFF',
+        'on-trainings-container': '#250059',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#755B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE08E',
+        'light-on-secondary-container': '#3D2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#FBF9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Portal Top Bar -->
+    <header class="sticky top-0 z-40 bg-navy text-on-navy border-b border-navy-soft">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../niets-homepage/NIETSHomepage.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
+              <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy leading-none" data-design-text-token="title-lg">JETS Journal</span>
+              <span class="hidden sm:block font-body text-label-sm text-navy-muted" data-design-text-token="label-sm">NIETS Editorial Portal</span>
+            </div>
+          </a>
+
+          <!-- COMPONENT: badge-journal -->
+          <span data-component-id="badge-journal" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-journal text-on-journal font-body text-label-sm">
+            <span data-design-text-token="label-sm">Editor-in-Chief</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-body text-label-lg text-on-navy" data-design-text-token="label-lg">Demo Editor-in-Chief</span>
+            <span class="font-body text-label-sm text-navy-muted" data-design-text-token="label-sm">Editor-in-Chief</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-gold text-on-gold flex items-center justify-center font-body text-label-lg shrink-0" aria-hidden="true">
+            <span data-design-text-token="label-lg">DE</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Title Band -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-journal uppercase" data-design-text-token="mono-sm">Journal of Engineering, Technology &amp; Science</span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-navy text-balance" data-design-text-token="headline-lg">
+            Editorial Pipeline Dashboard
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Screen incoming submissions, assign Associate Editors, and monitor 21-day peer-review deadlines.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+            <span class="material-symbols-outlined text-title-md text-journal" aria-hidden="true">verified</span>
+            COPE &amp; ICMJE Standards
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- 7-Status Pipeline Counts -->
+      <section aria-labelledby="pipeline-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="pipeline-heading" class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">
+            Manuscript Status Overview
+          </h2>
+          <button id="reset-filter-btn" type="button" class="font-body text-label-lg text-membership hover:underline hidden">
+            <span data-design-text-token="label-lg">Show All Statuses</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-gutter-md items-stretch">
+
+          <!-- 1. Submitted -->
+          <button type="button" data-status-filter="Submitted" class="status-card h-full text-left flex flex-col justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-navy transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Submitted</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-membership shrink-0" aria-hidden="true"></span>
+            </div>
+            <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">4</span>
+          </button>
+
+          <!-- 2. Screened -->
+          <button type="button" data-status-filter="Screened" class="status-card h-full text-left flex flex-col justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-navy transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Screened</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-journal shrink-0" aria-hidden="true"></span>
+            </div>
+            <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">3</span>
+          </button>
+
+          <!-- 3. Assigned -->
+          <button type="button" data-status-filter="Assigned" class="status-card h-full text-left flex flex-col justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-navy transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Assigned</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-conference shrink-0" aria-hidden="true"></span>
+            </div>
+            <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">5</span>
+          </button>
+
+          <!-- 4. Under Review -->
+          <button type="button" data-status-filter="Under Review" class="status-card h-full text-left flex flex-col justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-navy transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Under Review</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-trainings shrink-0" aria-hidden="true"></span>
+            </div>
+            <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">7</span>
+          </button>
+
+          <!-- 5. Reviews Received -->
+          <button type="button" data-status-filter="Reviews Received" class="status-card h-full text-left flex flex-col justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-navy transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Reviews Received</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
+            </div>
+            <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">3</span>
+          </button>
+
+          <!-- 6. Decided -->
+          <button type="button" data-status-filter="Decided" class="status-card h-full text-left flex flex-col justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-navy transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Decided</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-navy shrink-0" aria-hidden="true"></span>
+            </div>
+            <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">2</span>
+          </button>
+
+          <!-- 7. Published -->
+          <button type="button" data-status-filter="Published" class="status-card h-full text-left flex flex-col justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-navy transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Published</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-journal shrink-0" aria-hidden="true"></span>
+            </div>
+            <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">14</span>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- Manuscript Table Section -->
+      <section aria-labelledby="manuscripts-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="manuscripts-heading" class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">
+              Manuscript Queue
+            </h2>
+            <span id="active-filter-pill" class="hidden items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm" data-design-text-token="label-sm"></span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+            Showing <span id="visible-count">8</span> sample manuscripts
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Manuscript No.</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Title</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Associate Editor</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Status</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Review Due Date</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap" data-design-text-token="label-sm">Action</th>
+              </tr>
+            </thead>
+            <tbody id="manuscript-tbody" class="divide-y divide-light-outline-variant">
+
+              <!-- Row 1: Submitted -->
+              <tr data-status="Submitted" data-ms="JETS-2026-001" data-title="Grid-Tied Solar Microgrid Optimization for Rural Health Centres in Kano State" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">JETS-2026-001</td>
+                <td class="px-gutter-lg py-4">
+                  <div class="font-body text-title-md text-navy" data-design-text-token="title-md">Grid-Tied Solar Microgrid Optimization for Rural Health Centres in Kano State</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Electrical &amp; Energy Engineering</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-light-on-surface-variant italic" data-design-text-token="body-md">Unassigned</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-membership-container text-on-membership-container font-body text-label-sm" data-design-text-token="label-sm">Submitted</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">—</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <!-- COMPONENT: button-with-icon -->
+                  <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="assign-ae-btn inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-journal text-on-journal font-body text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                    <span data-design-text-token="label-sm">Assign AE</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2: Screened -->
+              <tr data-status="Screened" data-ms="JETS-2026-002" data-title="Cassava-Starch Biopolymer Composites for Sustainable Food Packaging" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">JETS-2026-002</td>
+                <td class="px-gutter-lg py-4">
+                  <div class="font-body text-title-md text-navy" data-design-text-token="title-md">Cassava-Starch Biopolymer Composites for Sustainable Food Packaging</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Materials &amp; Chemical Science</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-light-on-surface-variant italic" data-design-text-token="body-md">Unassigned</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-journal-container text-on-journal-container font-body text-label-sm" data-design-text-token="label-sm">Screened</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">—</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="assign-ae-btn inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-journal text-on-journal font-body text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                    <span data-design-text-token="label-sm">Assign AE</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3: Assigned -->
+              <tr data-status="Assigned" data-ms="JETS-2026-003" data-title="Hydrological Flood Risk Modeling Along the Lekki-Epe Coastal Corridor" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">JETS-2026-003</td>
+                <td class="px-gutter-lg py-4">
+                  <div class="font-body text-title-md text-navy" data-design-text-token="title-md">Hydrological Flood Risk Modeling Along the Lekki-Epe Coastal Corridor</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Civil &amp; Environmental Engineering</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-navy" data-design-text-token="body-md">Dr. Chinedu Okafor</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-conference-container text-on-conference-container font-body text-label-sm" data-design-text-token="label-sm">Assigned</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">18 Jan 2027</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <button type="button" class="assign-ae-btn inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+                    <span data-design-text-token="label-sm">Reassign AE</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4: Under Review -->
+              <tr data-status="Under Review" data-ms="JETS-2026-004" data-title="Low-Cost IoT Soil Moisture Telemetry for Smallholder Maize Farms" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">JETS-2026-004</td>
+                <td class="px-gutter-lg py-4">
+                  <div class="font-body text-title-md text-navy" data-design-text-token="title-md">Low-Cost IoT Soil Moisture Telemetry for Smallholder Maize Farms</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Agricultural &amp; Embedded Systems</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-navy" data-design-text-token="body-md">Prof. Amina Bello</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Under Review</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">09 Jan 2027</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <button type="button" class="assign-ae-btn inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+                    <span data-design-text-token="label-sm">Reassign AE</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 5: Under Review -->
+              <tr data-status="Under Review" data-ms="JETS-2026-005" data-title="Machine Learning Detection of Malaria Parasitaemia in Thin Blood Smears" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">JETS-2026-005</td>
+                <td class="px-gutter-lg py-4">
+                  <div class="font-body text-title-md text-navy" data-design-text-token="title-md">Machine Learning Detection of Malaria Parasitaemia in Thin Blood Smears</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Biomedical Informatics</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-navy" data-design-text-token="body-md">Dr. Ngozi Eze</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Under Review</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">12 Jan 2027</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <button type="button" class="assign-ae-btn inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+                    <span data-design-text-token="label-sm">Reassign AE</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 6: Reviews Received -->
+              <tr data-status="Reviews Received" data-ms="JETS-2026-006" data-title="Pozzolanic Reactivity of Rice Husk Ash in High-Strength Concrete" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">
+                  <a href="../jets-manuscript-detail/JETSManuscriptDetail.html" class="text-journal hover:underline">JETS-2026-006</a>
+                </td>
+                <td class="px-gutter-lg py-4">
+                  <a href="../jets-manuscript-detail/JETSManuscriptDetail.html" class="font-body text-title-md text-navy hover:text-journal hover:underline block" data-design-text-token="title-md">Pozzolanic Reactivity of Rice Husk Ash in High-Strength Concrete</a>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Structural Engineering</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-navy" data-design-text-token="body-md">Dr. Tunde Adeyemi</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-body text-label-sm" data-design-text-token="label-sm">Reviews Received</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">29 Dec 2026</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <button type="button" class="assign-ae-btn inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+                    <span data-design-text-token="label-sm">Reassign AE</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 7: Decided -->
+              <tr data-status="Decided" data-ms="JETS-2026-007" data-title="Thermochemical Conversion of Municipal Organic Waste to Biogas in Abuja" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">JETS-2026-007</td>
+                <td class="px-gutter-lg py-4">
+                  <div class="font-body text-title-md text-navy" data-design-text-token="title-md">Thermochemical Conversion of Municipal Organic Waste to Biogas in Abuja</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Renewable Process Engineering</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-navy" data-design-text-token="body-md">Prof. Amina Bello</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm" data-design-text-token="label-sm">Decided</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">–</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <a href="../jets-manuscript-detail/JETSManuscriptDetail.html" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">View</span>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- Row 8: Published -->
+              <tr data-status="Published" data-ms="JETS-2026-008" data-title="Fault-Tolerant Microgrid Protection Schemes for Industrial Estates" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-navy tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">JETS-2026-008</td>
+                <td class="px-gutter-lg py-4">
+                  <div class="font-body text-title-md text-navy" data-design-text-token="title-md">Fault-Tolerant Microgrid Protection Schemes for Industrial Estates</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Power Systems Engineering</div>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="ae-cell font-body text-body-md text-navy" data-design-text-token="body-md">Dr. Chinedu Okafor</span>
+                </td>
+                <td class="px-gutter-lg py-4 whitespace-nowrap">
+                  <span class="status-pill inline-flex items-center px-3 py-1 rounded-full bg-journal text-on-journal font-body text-label-sm" data-design-text-token="label-sm">Published</span>
+                </td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">–</td>
+                <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                  <a href="../jets-manuscript-detail/JETSManuscriptDetail.html" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">View</span>
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Assign Associate Editor Modal -->
+    <div id="assign-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-navy/60">
+      <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="modal-ms-number" class="font-mono text-mono-sm text-journal" data-design-text-token="mono-sm">JETS-2026-001</span>
+            <h3 id="modal-title" class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">Assign Associate Editor</h3>
+          </div>
+          <button id="modal-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-navy hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p id="modal-ms-title" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ae-select" class="font-body text-label-lg text-navy" data-design-text-token="label-lg">Select Associate Editor</label>
+          <select id="ae-select" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-navy focus:border-navy focus:ring-navy">
+            <option value="Dr. Chinedu Okafor">Dr. Chinedu Okafor — Civil &amp; Energy</option>
+            <option value="Prof. Amina Bello">Prof. Amina Bello — Agricultural &amp; Process</option>
+            <option value="Dr. Tunde Adeyemi">Dr. Tunde Adeyemi — Structural &amp; Materials</option>
+            <option value="Dr. Ngozi Eze">Dr. Ngozi Eze — Computing &amp; Biomedical</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="modal-cancel-btn" type="button" class="px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-lg hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button id="modal-confirm-btn" type="button" class="px-gutter-md py-2.5 rounded bg-journal text-on-journal font-body text-label-lg hover:opacity-90">
+            <span data-design-text-token="label-lg">Confirm Assignment</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var tbody = document.getElementById('manuscript-tbody');
+      var visibleCount = document.getElementById('visible-count');
+      var resetBtn = document.getElementById('reset-filter-btn');
+      var activePill = document.getElementById('active-filter-pill');
+      var statusCards = document.querySelectorAll('.status-card');
+
+      var modal = document.getElementById('assign-modal');
+      var modalMsNumber = document.getElementById('modal-ms-number');
+      var modalMsTitle = document.getElementById('modal-ms-title');
+      var aeSelect = document.getElementById('ae-select');
+      var modalClose = document.getElementById('modal-close-btn');
+      var modalCancel = document.getElementById('modal-cancel-btn');
+      var modalConfirm = document.getElementById('modal-confirm-btn');
+      var activeRow = null;
+
+      function filterRows(status) {
+        var rows = tbody.querySelectorAll('tr');
+        var count = 0;
+        rows.forEach(function (row) {
+          if (!status || row.getAttribute('data-status') === status) {
+            row.removeAttribute('hidden');
+            count += 1;
+          } else {
+            row.setAttribute('hidden', '');
+          }
+        });
+        visibleCount.textContent = String(count);
+
+        if (status) {
+          resetBtn.classList.remove('hidden');
+          activePill.textContent = 'Filtered: ' + status;
+          activePill.classList.remove('hidden');
+          activePill.classList.add('inline-flex');
+        } else {
+          resetBtn.classList.add('hidden');
+          activePill.classList.add('hidden');
+          activePill.classList.remove('inline-flex');
+        }
+      }
+
+      statusCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          filterRows(card.getAttribute('data-status-filter'));
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        filterRows(null);
+      });
+
+      function openModal(row) {
+        activeRow = row;
+        modalMsNumber.textContent = row.getAttribute('data-ms');
+        modalMsTitle.textContent = row.getAttribute('data-title');
+        modal.removeAttribute('hidden');
+      }
+
+      function closeModal() {
+        modal.setAttribute('hidden', '');
+        activeRow = null;
+      }
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('.assign-ae-btn');
+        if (!btn) return;
+        var row = btn.closest('tr');
+        if (row) openModal(row);
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalCancel.addEventListener('click', closeModal);
+
+      modalConfirm.addEventListener('click', function () {
+        if (!activeRow) return;
+        var aeName = aeSelect.value;
+        var aeCell = activeRow.querySelector('.ae-cell');
+        if (aeCell) {
+          aeCell.textContent = aeName;
+          aeCell.classList.remove('text-light-on-surface-variant', 'italic');
+          aeCell.classList.add('text-navy');
+        }
+        var currentStatus = activeRow.getAttribute('data-status');
+        if (currentStatus === 'Submitted' || currentStatus === 'Screened') {
+          activeRow.setAttribute('data-status', 'Assigned');
+          var pill = activeRow.querySelector('.status-pill');
+          if (pill) {
+            pill.textContent = 'Assigned';
+            pill.className = 'status-pill inline-flex items-center px-3 py-1 rounded-full bg-conference-container text-on-conference-container font-body text-label-sm';
+          }
+        }
+        closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>

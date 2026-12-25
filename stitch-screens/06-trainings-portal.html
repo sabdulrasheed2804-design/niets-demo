@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIETS Trainings Portal — Network of Innovators in Engineering, Technology and Science</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5cd4b6c923050427===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#1F314D',
+        'navy-muted': '#B5C7EA',
+        'gold': '#C9A227',
+        'on-gold': '#0B1F3A',
+        'gold-container': '#FFEFCE',
+        'on-gold-container': '#3D2E00',
+        'membership': '#2151DA',
+        'on-membership': '#FFFFFF',
+        'membership-container': '#DCE1FF',
+        'on-membership-container': '#001551',
+        'journal': '#006D30',
+        'on-journal': '#FFFFFF',
+        'journal-container': '#C5FFCA',
+        'on-journal-container': '#00210A',
+        'conference': '#AC3400',
+        'on-conference': '#FFFFFF',
+        'conference-container': '#FFDBD0',
+        'on-conference-container': '#390C00',
+        'trainings': '#7331DF',
+        'on-trainings': '#FFFFFF',
+        'trainings-container': '#EBDDFF',
+        'on-trainings-container': '#250059',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#755B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE08E',
+        'light-on-secondary-container': '#3D2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#FBF9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Portal Top Bar -->
+    <header class="sticky top-0 z-40 bg-navy text-on-navy border-b border-navy-soft">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../niets-homepage/NIETSHomepage.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
+              <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy leading-none" data-design-text-token="title-lg">NIETS Trainings</span>
+              <span class="hidden sm:block font-body text-label-sm text-navy-muted" data-design-text-token="label-sm">Continuing Education Portal</span>
+            </div>
+          </a>
+
+          <!-- COMPONENT: badge-trainings -->
+          <span data-component-id="badge-trainings" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-trainings text-on-trainings font-body text-label-sm">
+            <span data-design-text-token="label-sm">Trainings</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-body text-label-lg text-on-navy" data-design-text-token="label-lg">Engr. Funke Adebayo</span>
+            <span class="font-body text-label-sm text-navy-muted" data-design-text-token="label-sm">Fellow (FNIETS)</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-trainings text-on-trainings flex items-center justify-center font-body text-label-lg shrink-0" aria-hidden="true">
+            <span data-design-text-token="label-lg">FA</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Title Band -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-trainings uppercase" data-design-text-token="mono-sm">NIETS Academy &amp; CPD Workshops</span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-navy text-balance" data-design-text-token="headline-lg">
+            Trainings, Attendance &amp; Certificates
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+            Enrol in technical workshops, monitor your session attendance, and download QR-verified completion certificates.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <a href="#upcoming-courses" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Browse Courses</span>
+          </a>
+          <a href="#certificates" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">My Certificates</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Enrolment Feedback Banner -->
+      <div id="enrol-banner" hidden class="rounded-md border border-trainings bg-trainings-container text-on-trainings-container px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="enrol-banner-text" class="font-body text-label-lg" data-design-text-token="label-lg"></span>
+        </div>
+        <span id="enrol-banner-ref" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm"></span>
+      </div>
+
+      <!-- Upcoming Courses & Workshops -->
+      <section id="upcoming-courses" aria-labelledby="courses-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-trainings uppercase" data-design-text-token="mono-sm">2027 Training Calendar</span>
+            <h2 id="courses-heading" class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">
+              Upcoming Courses &amp; Workshops
+            </h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter courses by track">
+            <button type="button" data-track-filter="all" class="track-filter-btn px-3 py-1.5 rounded-full bg-trainings text-on-trainings font-body text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">All (4)</span>
+            </button>
+            <button type="button" data-track-filter="engineering" class="track-filter-btn px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Engineering</span>
+            </button>
+            <button type="button" data-track-filter="research" class="track-filter-btn px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Research &amp; AI</span>
+            </button>
+            <button type="button" data-track-filter="governance" class="track-filter-btn px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-navy font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Governance</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Course 1 -->
+          <article data-track="engineering" class="course-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Engineering</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 CPD Hours</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                Smart Grid &amp; Renewable Microgrid Design
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Hands-on sizing, load-flow simulation, and inverter protection for hybrid solar-storage microgrids in Nigerian industrial clusters.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">calendar_today</span>
+                  <span class="font-mono text-mono-sm text-navy tabular-nums" data-design-text-token="mono-sm">18–20 Feb 2027</span>
+                </div>
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-sm text-navy" data-design-text-token="body-sm">Lagos &amp; Online</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Course Fee</span>
+                <span class="font-headline text-title-lg text-navy tabular-nums" data-design-text-token="title-lg">₦85,000</span>
+              </div>
+              <button type="button" data-enrol-course="Smart Grid &amp; Renewable Microgrid Design" data-enrol-fee="₦85,000" data-enrol-date="18–20 Feb 2027" class="enrol-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Enrol</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Course 2 -->
+          <article data-track="research" class="course-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Research &amp; AI</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">20 CPD Hours</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                Applied Machine Learning for Infrastructure Monitoring
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Sensor anomaly detection, predictive maintenance models, and computer-vision inspection workflows for bridges, pipelines, and power assets.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">calendar_today</span>
+                  <span class="font-mono text-mono-sm text-navy tabular-nums" data-design-text-token="mono-sm">11–13 Mar 2027</span>
+                </div>
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-sm text-navy" data-design-text-token="body-sm">Abuja Campus</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Course Fee</span>
+                <span class="font-headline text-title-lg text-navy tabular-nums" data-design-text-token="title-lg">₦95,000</span>
+              </div>
+              <button type="button" data-enrol-course="Applied Machine Learning for Infrastructure Monitoring" data-enrol-fee="₦95,000" data-enrol-date="11–13 Mar 2027" class="enrol-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Enrol</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Course 3 -->
+          <article data-track="research" class="course-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Research &amp; AI</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12 CPD Hours</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                Scientific Writing &amp; Peer-Review Excellence
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Structured manuscript preparation, reproducible methodology reporting, and COPE publication ethics led by JETS Journal editors.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">calendar_today</span>
+                  <span class="font-mono text-mono-sm text-navy tabular-nums" data-design-text-token="mono-sm">08–09 Apr 2027</span>
+                </div>
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">videocam</span>
+                  <span class="font-body text-body-sm text-navy" data-design-text-token="body-sm">Virtual (Live)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Course Fee</span>
+                <span class="font-headline text-title-lg text-navy tabular-nums" data-design-text-token="title-lg">₦45,000</span>
+              </div>
+              <button type="button" data-enrol-course="Scientific Writing &amp; Peer-Review Excellence" data-enrol-fee="₦45,000" data-enrol-date="08–09 Apr 2027" class="enrol-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Enrol</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Course 4 -->
+          <article data-track="governance" class="course-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Governance</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 CPD Hours</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                Engineering Project Governance &amp; Compliance
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Public-private procurement, statutory safety audits, and risk-control frameworks for lead engineers and technical directors.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">calendar_today</span>
+                  <span class="font-mono text-mono-sm text-navy tabular-nums" data-design-text-token="mono-sm">19–21 May 2027</span>
+                </div>
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-trainings shrink-0" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-sm text-navy" data-design-text-token="body-sm">Port Harcourt</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Course Fee</span>
+                <span class="font-headline text-title-lg text-navy tabular-nums" data-design-text-token="title-lg">₦75,000</span>
+              </div>
+              <button type="button" data-enrol-course="Engineering Project Governance &amp; Compliance" data-enrol-fee="₦75,000" data-enrol-date="19–21 May 2027" class="enrol-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Enrol</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- My Enrolled Courses & Attendance Tracking -->
+      <section aria-labelledby="enrolled-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-trainings uppercase" data-design-text-token="mono-sm">Learning Progress</span>
+            <h2 id="enrolled-heading" class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">
+              My Enrolled Courses &amp; Attendance
+            </h2>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 Active / Completed Courses</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant">
+
+          <!-- Enrolled Course 1: In Progress -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-trainings tabular-nums" data-design-text-token="mono-sm">TRN-2027-014</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-container text-on-gold-container font-body text-label-sm" data-design-text-token="label-sm">In Progress</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                  ISO 55001 Asset Management for Public Infrastructure
+                </h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Facilitator: Prof. Chidi Nwosu · Next Session: 29 Jan 2027 (Module 5)
+                </span>
+              </div>
+
+              <div class="flex flex-col md:items-end gap-1 shrink-0">
+                <span class="font-mono text-mono-sm text-navy tabular-nums" data-design-text-token="mono-sm">4 / 5 Sessions Attended (80%)</span>
+                <div class="w-48 h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Course attendance 80 percent">
+                  <div class="h-full bg-trainings rounded-full" style="width: 80%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Session Attendance Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-trainings-container text-on-trainings-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+                S1 · Present
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-trainings-container text-on-trainings-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+                S2 · Present
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-trainings-container text-on-trainings-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+                S3 · Present
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-trainings-container text-on-trainings-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+                S4 · Present
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                S5 · Upcoming
+              </span>
+            </div>
+          </div>
+
+          <!-- Enrolled Course 2: Completed -->
+          <div class="p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-trainings tabular-nums" data-design-text-token="mono-sm">TRN-2026-089</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Completed</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                Sustainable Water &amp; Wastewater Engineering
+              </h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Facilitator: Dr. Halima Bello · Completed 16 Oct 2026 · 18 CPD Hours
+              </span>
+            </div>
+
+            <div class="flex flex-col md:items-end gap-1 shrink-0">
+              <span class="font-mono text-mono-sm text-trainings tabular-nums" data-design-text-token="mono-sm">6 / 6 Sessions Attended (100%)</span>
+              <div class="w-48 h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Course attendance 100 percent">
+                <div class="h-full bg-trainings rounded-full" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enrolled Course 3: Completed -->
+          <div class="p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-trainings tabular-nums" data-design-text-token="mono-sm">TRN-2026-052</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-trainings-container text-on-trainings-container font-body text-label-sm" data-design-text-token="label-sm">Completed</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                AI Ethics &amp; Responsible Engineering Systems
+              </h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Facilitator: Prof. Olumide Balogun · Completed 24 Jul 2026 · 12 CPD Hours
+              </span>
+            </div>
+
+            <div class="flex flex-col md:items-end gap-1 shrink-0">
+              <span class="font-mono text-mono-sm text-trainings tabular-nums" data-design-text-token="mono-sm">4 / 4 Sessions Attended (100%)</span>
+              <div class="w-48 h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Course attendance 100 percent">
+                <div class="h-full bg-trainings rounded-full" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Certificate Downloads with QR Verification Codes -->
+      <section id="certificates" aria-labelledby="certificates-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-trainings uppercase" data-design-text-token="mono-sm">Verified Credentials</span>
+          <h2 id="certificates-heading" class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">
+            Completion Certificates &amp; QR Verification
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Certificate 1 -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-trainings uppercase" data-design-text-token="label-sm">CPD Certificate · 18 Hours</span>
+                <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                  Sustainable Water &amp; Wastewater Engineering
+                </h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Awarded to Engr. Funke Adebayo · 16 Oct 2026
+                </span>
+                <span class="font-mono text-mono-sm text-navy tabular-nums pt-gutter-xs" data-design-text-token="mono-sm">CERT-TRN-2026-1104</span>
+              </div>
+
+              <!-- Crisp SVG QR Verification Code -->
+              <div class="p-2 bg-light-surface-container-lowest border border-light-outline-variant rounded shrink-0 flex flex-col items-center gap-1">
+                <svg class="w-20 h-20" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR verification code for certificate CERT-TRN-2026-1104">
+                  <rect width="84" height="84" fill="#FFFFFF"></rect>
+                  <rect x="4" y="4" width="24" height="24" stroke="#0B1F3A" stroke-width="4"></rect>
+                  <rect x="12" y="12" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="56" y="4" width="24" height="24" stroke="#0B1F3A" stroke-width="4"></rect>
+                  <rect x="64" y="12" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="4" y="56" width="24" height="24" stroke="#0B1F3A" stroke-width="4"></rect>
+                  <rect x="12" y="64" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="34" y="6" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="44" y="8" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="34" y="18" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="46" y="20" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="6" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="18" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="28" y="36" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="38" y="34" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="52" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="64" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="74" y="36" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="10" y="46" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="22" y="44" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="34" y="48" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="48" y="44" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="60" y="46" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="72" y="46" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="34" y="58" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="46" y="58" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="56" y="56" width="8" height="8" fill="#0B1F3A"></rect>
+                  <rect x="70" y="58" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="34" y="70" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="44" y="72" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="60" y="70" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="72" y="70" width="8" height="8" fill="#7331DF"></rect>
+                </svg>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">SCAN TO VERIFY</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" data-cert-download="CERT-TRN-2026-1104" data-cert-feedback="cert-fb-1" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Certificate</span>
+              </button>
+              <span id="cert-fb-1" hidden class="font-mono text-mono-sm text-trainings text-center" data-design-text-token="mono-sm"></span>
+            </div>
+          </article>
+
+          <!-- Certificate 2 -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-trainings uppercase" data-design-text-token="label-sm">CPD Certificate · 12 Hours</span>
+                <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+                  AI Ethics &amp; Responsible Engineering Systems
+                </h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Awarded to Engr. Funke Adebayo · 24 Jul 2026
+                </span>
+                <span class="font-mono text-mono-sm text-navy tabular-nums pt-gutter-xs" data-design-text-token="mono-sm">CERT-TRN-2026-0742</span>
+              </div>
+
+              <!-- Crisp SVG QR Verification Code -->
+              <div class="p-2 bg-light-surface-container-lowest border border-light-outline-variant rounded shrink-0 flex flex-col items-center gap-1">
+                <svg class="w-20 h-20" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR verification code for certificate CERT-TRN-2026-0742">
+                  <rect width="84" height="84" fill="#FFFFFF"></rect>
+                  <rect x="4" y="4" width="24" height="24" stroke="#0B1F3A" stroke-width="4"></rect>
+                  <rect x="12" y="12" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="56" y="4" width="24" height="24" stroke="#0B1F3A" stroke-width="4"></rect>
+                  <rect x="64" y="12" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="4" y="56" width="24" height="24" stroke="#0B1F3A" stroke-width="4"></rect>
+                  <rect x="12" y="64" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="36" y="6" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="46" y="6" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="34" y="16" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="44" y="20" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="8" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="18" y="36" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="28" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="38" y="34" width="8" height="8" fill="#7331DF"></rect>
+                  <rect x="52" y="36" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="64" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="74" y="34" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="6" y="46" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="20" y="44" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="34" y="46" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="48" y="46" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="62" y="44" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="72" y="48" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="34" y="58" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="44" y="60" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="56" y="56" width="8" height="8" fill="#0B1F3A"></rect>
+                  <rect x="68" y="58" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="36" y="70" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="48" y="72" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="58" y="72" width="6" height="6" fill="#0B1F3A"></rect>
+                  <rect x="72" y="70" width="8" height="8" fill="#7331DF"></rect>
+                </svg>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">SCAN TO VERIFY</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" data-cert-download="CERT-TRN-2026-0742" data-cert-feedback="cert-fb-2" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Certificate</span>
+              </button>
+              <span id="cert-fb-2" hidden class="font-mono text-mono-sm text-trainings text-center" data-design-text-token="mono-sm"></span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer with Demo Note -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest py-gutter-md">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Network of Innovators in Engineering, Technology and Science (NIETS) · Trainings Portal
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          Demo: sample data
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Enrol Confirmation Modal -->
+  <div id="enrol-modal" hidden class="fixed inset-0 z-50 bg-navy/60 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="enrol-modal-title">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-trainings uppercase" data-design-text-token="mono-sm">Course Enrolment</span>
+          <h2 id="enrol-modal-title" class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">Confirm Enrolment</h2>
+        </div>
+        <button id="close-enrol-modal" type="button" aria-label="Close enrolment modal" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+        <span id="modal-course-name" class="font-headline text-title-lg text-navy" data-design-text-token="title-lg"></span>
+        <span id="modal-course-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>
+      </div>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+        Your seat will be reserved under Engr. Funke Adebayo (FNIETS). Attendance and CPD credits are tracked automatically upon session check-in.
+      </p>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-enrol-btn" type="button" class="px-gutter-md py-2.5 rounded border border-light-outline-variant text-navy font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="confirm-enrol-btn" type="button" class="px-gutter-lg py-2.5 rounded bg-trainings text-on-trainings font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Confirm &amp; Enrol</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Track filter pills
+      var filterButtons = document.querySelectorAll('.track-filter-btn');
+      var courseCards = document.querySelectorAll('.course-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selectedTrack = btn.getAttribute('data-track-filter');
+          filterButtons.forEach(function (other) {
+            var active = other === btn;
+            other.classList.toggle('bg-trainings', active);
+            other.classList.toggle('text-on-trainings', active);
+            other.classList.toggle('bg-light-surface-container-lowest', !active);
+            other.classList.toggle('text-navy', !active);
+            other.classList.toggle('border', !active);
+            other.classList.toggle('border-light-outline-variant', !active);
+          });
+
+          courseCards.forEach(function (card) {
+            var match = selectedTrack === 'all' || card.getAttribute('data-track') === selectedTrack;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      // Enrol modal & confirmation
+      var modal = document.getElementById('enrol-modal');
+      var modalCourseName = document.getElementById('modal-course-name');
+      var modalCourseMeta = document.getElementById('modal-course-meta');
+      var closeBtn = document.getElementById('close-enrol-modal');
+      var cancelBtn = document.getElementById('cancel-enrol-btn');
+      var confirmBtn = document.getElementById('confirm-enrol-btn');
+      var enrolBanner = document.getElementById('enrol-banner');
+      var enrolBannerText = document.getElementById('enrol-banner-text');
+      var enrolBannerRef = document.getElementById('enrol-banner-ref');
+      var activeButton = null;
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      document.querySelectorAll('.enrol-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          activeButton = btn;
+          modalCourseName.textContent = btn.getAttribute('data-enrol-course');
+          modalCourseMeta.textContent = btn.getAttribute('data-enrol-date') + ' · ' + btn.getAttribute('data-enrol-fee');
+          modal.hidden = false;
+        });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+
+      confirmBtn.addEventListener('click', function () {
+        if (!activeButton) return;
+        var courseTitle = activeButton.getAttribute('data-enrol-course');
+        activeButton.disabled = true;
+        activeButton.classList.remove('bg-trainings', 'text-on-trainings', 'hover:opacity-90');
+        activeButton.classList.add('bg-trainings-container', 'text-on-trainings-container', 'cursor-default');
+        activeButton.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span><span data-design-text-token="label-lg">Enrolled</span>';
+
+        enrolBannerText.textContent = 'Enrolment confirmed for "' + courseTitle + '".';
+        enrolBannerRef.textContent = 'Ref #TRN-2027-4092';
+        enrolBanner.hidden = false;
+        closeModal();
+      });
+
+      // Certificate download feedback
+      document.querySelectorAll('[data-cert-download]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var certId = btn.getAttribute('data-cert-download');
+          var feedbackEl = document.getElementById(btn.getAttribute('data-cert-feedback'));
+          if (feedbackEl) {
+            feedbackEl.textContent = 'Certificate ' + certId + ' verified and ready.';
+            feedbackEl.hidden = false;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

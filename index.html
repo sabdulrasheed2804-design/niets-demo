@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIETS — Interactive Website Preview (11 Pages)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: '#0B1F3A', 'navy-soft': '#1F314D', gold: '#C9A227', 'navy-muted': '#B5C7EA' },
+          fontFamily: { headline: ['"Playfair Display"', 'serif'], body: ['"Raleway"', 'sans-serif'], mono: ['"Source Code Pro"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; overflow:hidden; vertical-align:middle; }
+    iframe { transition: width 250ms ease, height 250ms ease, border-radius 250ms ease; }
+  </style>
+</head>
+<body class="bg-[#081529] text-white font-body h-screen flex flex-col overflow-hidden">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-navy border-b border-white/10 px-4 h-14 flex items-center justify-between gap-3 shrink-0 z-20">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <svg class="w-8 h-8 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
+        <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+        <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
+      </svg>
+      <div class="hidden sm:block leading-tight truncate">
+        <div class="font-headline text-sm font-bold text-white">NIETS Website Preview</div>
+        <div id="screen-audience" class="text-[11px] text-navy-muted truncate">For: General Public &amp; Visitors</div>
+      </div>
+    </div>
+
+    <!-- Page Selector -->
+    <div class="flex items-center gap-1.5 flex-1 max-w-xl justify-center">
+      <button onclick="step(-1)" title="Previous page" class="px-2.5 h-8 rounded-lg bg-navy-soft hover:bg-white/15 flex items-center gap-1 text-xs font-semibold shrink-0 transition">
+        <span class="material-symbols-outlined text-base">chevron_left</span>
+        <span class="hidden lg:inline">Back</span>
+      </button>
+
+      <select id="screen-select" onchange="goTo(this.selectedIndex)" class="bg-navy-soft border border-white/15 rounded-lg text-xs font-semibold text-white py-1.5 px-3 flex-1 min-w-[160px] focus:ring-gold focus:border-gold"></select>
+
+      <button onclick="step(1)" title="Next page" class="px-2.5 h-8 rounded-lg bg-navy-soft hover:bg-white/15 flex items-center gap-1 text-xs font-semibold shrink-0 transition">
+        <span class="hidden lg:inline">Next</span>
+        <span class="material-symbols-outlined text-base">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- View Mode & Proposal Link -->
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="hidden md:flex items-center bg-navy-soft rounded-lg p-0.5 border border-white/10">
+        <button id="vp-desktop" onclick="setViewport('desktop')" title="Computer view" class="px-2.5 py-1 rounded-md bg-gold text-navy text-xs font-bold flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">desktop_windows</span>
+          <span class="hidden xl:inline">Computer</span>
+        </button>
+        <button id="vp-mobile" onclick="setViewport('mobile')" title="Phone view" class="px-2.5 py-1 rounded-md text-navy-muted hover:text-white text-xs font-bold flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">smartphone</span>
+          <span class="hidden xl:inline">Phone</span>
+        </button>
+      </div>
+      <a href="proposal/NIETS-Proposal-and-Quotation.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-gold text-navy text-xs font-bold hover:brightness-95 transition whitespace-nowrap">
+        Read Proposal
+      </a>
+    </div>
+  </header>
+
+  <!-- Plain-English Guide Strip -->
+  <div class="bg-[#0E2442] border-b border-white/10 px-4 py-2 flex items-center justify-between gap-3 text-xs shrink-0">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span id="group-badge" class="px-2 py-0.5 rounded-full bg-gold/20 text-gold font-mono text-[11px] font-semibold shrink-0">Page 1 of 11</span>
+      <span id="section-badge" class="px-2 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold shrink-0 hidden sm:inline">Main Website</span>
+      <span id="pitch-tip" class="text-white/90 truncate">The welcoming front page where visitors learn about NIETS and enter all four programmes.</span>
+    </div>
+    <button onclick="toggleOverview()" class="text-[11px] font-semibold text-gold hover:underline shrink-0 whitespace-nowrap">
+      All 11 Pages ▾
+    </button>
+  </div>
+
+  <!-- Optional Drop-down Tour Overview Grid -->
+  <div id="overview-drawer" class="hidden bg-navy border-b border-gold/40 px-4 py-4 z-30 shrink-0 shadow-xl max-h-[55vh] overflow-y-auto">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-headline text-base font-bold text-white">Guided Tour — Click Any Page to Preview</h2>
+        <button onclick="toggleOverview()" class="text-xs text-navy-muted hover:text-white font-semibold">Close ✕</button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Live Screen Preview -->
+  <main class="flex-1 flex items-center justify-center p-0 overflow-auto bg-[#081529]">
+    <iframe id="preview-frame" src="stitch-screens/01-niets-homepage.html" class="w-full h-full bg-white border-0 shadow-2xl" title="NIETS Interactive Page Preview"></iframe>
+  </main>
+
+  <script>
+    const screens = [
+      { file: '01-niets-homepage.html', section: 'Main Website', audience: 'General Public & Visitors', label: '1. Main Website — Home Page', tip: 'The front door of NIETS: clear navigation, news highlights, and quick buttons into all four programmes.' },
+      { file: '08-signin-access-portal.html', section: 'Account Access', audience: 'Everyone (Users & Staff)', label: '2. Sign In & Create Account Page', tip: 'Users sign in or register here. Staff members are taken straight to their own assigned section only.' },
+      { file: '07-super-admin-dashboard.html', section: 'Overall Control', audience: 'Super Administrator', label: '3. Super Administrator Control Panel', tip: 'One overview to manage staff accounts, check progress across all four platforms, and confirm daily backups.' },
+      { file: '04-membership-portal.html', section: 'Membership', audience: 'Members & Fellows', label: '4. Membership Portal (Member View)', tip: 'Where members renew yearly dues, browse the member directory, and download their certificate.' },
+      { file: '09-membership-admin-dashboard.html', section: 'Membership', audience: 'Membership Administrator', label: '5. Membership Admin Desk', tip: 'Shows how a programme administrator approves new applicants and issues certificates without seeing other sections.' },
+      { file: '11-qr-certificate-verification.html', section: 'Verification', audience: 'Employers & Public', label: '6. QR Certificate Checker', tip: 'Try switching between a valid Fellow certificate, a Training certificate, and an invalid test code.' },
+      { file: '10-jets-author-submission.html', section: 'JETS Journal', audience: 'Authors & Researchers', label: '7. JETS Journal — Submit & Track Paper', tip: 'Authors upload a paper, get a tracking number (e.g. JETS-2026-001), and watch all 7 review steps live.' },
+      { file: '02-jets-eic-dashboard.html', section: 'JETS Journal', audience: 'Editor-in-Chief', label: '8. JETS Journal — Editor-in-Chief Desk', tip: 'The Editor-in-Chief screens new submissions and assigns each one to one of the four Associate Editors.' },
+      { file: '03-jets-manuscript-detail.html', section: 'JETS Journal', audience: 'Editorial Team', label: '9. JETS Journal — Single Paper View', tip: 'Shows plagiarism check, reviewer comments, assigned editor, and private editorial messages in one place.' },
+      { file: '05-conference-portal.html', section: 'Conference', audience: 'Delegates & Speakers', label: '10. International Conference Page', tip: 'Register and pay conference fees, submit abstracts, view the schedule, and read published proceedings.' },
+      { file: '06-trainings-portal.html', section: 'Trainings', audience: 'Trainees & Professionals', label: '11. Trainings & Workshops Page', tip: 'Browse upcoming courses, enrol online, track attendance, and earn a QR-verified completion certificate.' }
+    ];
+
+    const select = document.getElementById('screen-select');
+    const grid = document.getElementById('overview-grid');
+
+    screens.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = s.file;
+      opt.textContent = s.label;
+      select.appendChild(opt);
+
+      const card = document.createElement('button');
+      card.onclick = () => { goTo(i); toggleOverview(); };
+      card.className = 'text-left p-3 rounded-lg bg-navy-soft hover:bg-white/15 border border-white/10 hover:border-gold transition';
+      card.innerHTML = `<div class="text-[10px] font-mono text-gold font-semibold uppercase">${s.section}</div><div class="text-xs font-bold text-white mt-0.5">${s.label}</div><div class="text-[11px] text-navy-muted mt-1 leading-snug">${s.tip}</div>`;
+      grid.appendChild(card);
+    });
+
+    let current = 0;
+    function goTo(index) {
+      current = (index + screens.length) % screens.length;
+      const s = screens[current];
+      select.selectedIndex = current;
+      document.getElementById('preview-frame').src = 'stitch-screens/' + s.file;
+      document.getElementById('group-badge').textContent = `Page ${current + 1} of ${screens.length}`;
+      document.getElementById('section-badge').textContent = s.section;
+      document.getElementById('screen-audience').textContent = `For: ${s.audience}`;
+      document.getElementById('pitch-tip').textContent = s.tip;
+    }
+    function step(delta) { goTo(current + delta); }
+    function toggleOverview() { document.getElementById('overview-drawer').classList.toggle('hidden'); }
+
+    function setViewport(mode) {
+      const f = document.getElementById('preview-frame');
+      const d = document.getElementById('vp-desktop');
+      const m = document.getElementById('vp-mobile');
+      if (mode === 'mobile') {
+        f.style.width = '390px';
+        f.style.height = 'calc(100% - 24px)';
+        f.style.borderRadius = '24px';
+        f.classList.add('border-4', 'border-white/20');
+        m.className = 'px-2.5 py-1 rounded-md bg-gold text-navy text-xs font-bold flex items-center gap-1';
+        d.className = 'px-2.5 py-1 rounded-md text-navy-muted hover:text-white text-xs font-bold flex items-center gap-1';
+      } else {
+        f.style.width = '100%';
+        f.style.height = '100%';
+        f.style.borderRadius = '0px';
+        f.classList.remove('border-4', 'border-white/20');
+        d.className = 'px-2.5 py-1 rounded-md bg-gold text-navy text-xs font-bold flex items-center gap-1';
+        m.className = 'px-2.5 py-1 rounded-md text-navy-muted hover:text-white text-xs font-bold flex items-center gap-1';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+
+    goTo(0);
+  </script>
+</body>
+</html>
