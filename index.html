@@ -24,39 +24,43 @@
     iframe { transition: width 250ms ease, height 250ms ease, border-radius 250ms ease; }
   </style>
 </head>
-<body class="bg-[#081529] text-white font-body h-screen flex flex-col overflow-hidden">
+<body class="bg-[#081529] text-white font-body h-screen supports-[height:100dvh]:h-[100dvh] flex flex-col overflow-hidden">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-navy border-b border-white/10 px-4 h-14 flex items-center justify-between gap-3 shrink-0 z-20">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <svg class="w-8 h-8 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top Navigation Bar (2 compact rows on mobile, 1 sleek row on desktop) -->
+  <header class="bg-navy border-b border-white/10 px-3 sm:px-4 py-2 md:py-0 md:h-14 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2 md:gap-3 shrink-0 z-20">
+    <!-- Brand -->
+    <div class="flex items-center gap-2 min-w-0 order-1">
+      <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
         <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
         <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
       </svg>
-      <div class="hidden sm:block leading-tight truncate">
-        <div class="font-headline text-sm font-bold text-white">NIETS Website Preview</div>
-        <div id="screen-audience" class="text-[11px] text-navy-muted truncate">For: General Public &amp; Visitors</div>
+      <div class="leading-tight truncate">
+        <div class="font-headline text-sm font-bold text-white truncate">NIETS Preview</div>
+        <div id="screen-audience" class="text-[11px] text-navy-muted truncate hidden sm:block">For: General Public &amp; Visitors</div>
       </div>
     </div>
 
-    <!-- Page Selector -->
-    <div class="flex items-center gap-1.5 flex-1 max-w-xl justify-center">
-      <button onclick="step(-1)" title="Previous page" class="px-2.5 h-8 rounded-lg bg-navy-soft hover:bg-white/15 flex items-center gap-1 text-xs font-semibold shrink-0 transition">
-        <span class="material-symbols-outlined text-base">chevron_left</span>
+    <!-- Page Selector (Full second row on mobile, centered on desktop) -->
+    <div class="flex items-center gap-1.5 w-full md:w-auto md:flex-1 md:max-w-xl justify-center order-3 md:order-2 min-w-0">
+      <button onclick="step(-1)" aria-label="Previous page" title="Previous page" class="w-9 h-9 md:w-auto md:h-8 md:px-2.5 rounded-lg bg-navy-soft hover:bg-white/15 active:bg-white/20 flex items-center justify-center gap-1 text-xs font-semibold shrink-0 transition border border-white/10 md:border-0">
+        <span class="material-symbols-outlined text-lg md:text-base">chevron_left</span>
         <span class="hidden lg:inline">Back</span>
       </button>
 
-      <select id="screen-select" onchange="goTo(this.selectedIndex)" class="bg-navy-soft border border-white/15 rounded-lg text-xs font-semibold text-white py-1.5 px-3 flex-1 min-w-[160px] focus:ring-gold focus:border-gold"></select>
+      <select id="screen-select" aria-label="Select preview page" onchange="goTo(this.selectedIndex)" class="bg-navy-soft border border-white/15 rounded-lg text-xs font-semibold text-white h-9 md:h-8 py-1 px-2.5 flex-1 min-w-0 truncate focus:ring-gold focus:border-gold"></select>
 
-      <button onclick="step(1)" title="Next page" class="px-2.5 h-8 rounded-lg bg-navy-soft hover:bg-white/15 flex items-center gap-1 text-xs font-semibold shrink-0 transition">
+      <button onclick="step(1)" aria-label="Next page" title="Next page" class="w-9 h-9 md:w-auto md:h-8 md:px-2.5 rounded-lg bg-navy-soft hover:bg-white/15 active:bg-white/20 flex items-center justify-center gap-1 text-xs font-semibold shrink-0 transition border border-white/10 md:border-0">
         <span class="hidden lg:inline">Next</span>
-        <span class="material-symbols-outlined text-base">chevron_right</span>
+        <span class="material-symbols-outlined text-lg md:text-base">chevron_right</span>
       </button>
     </div>
 
     <!-- View Mode & Proposal Link -->
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 md:order-3">
+      <button onclick="toggleOverview()" class="md:hidden px-2.5 py-1.5 rounded-lg bg-navy-soft border border-white/15 text-[11px] font-semibold text-gold whitespace-nowrap">
+        All 11 ▾
+      </button>
       <div class="hidden md:flex items-center bg-navy-soft rounded-lg p-0.5 border border-white/10">
         <button id="vp-desktop" onclick="setViewport('desktop')" title="Computer view" class="px-2.5 py-1 rounded-md bg-gold text-navy text-xs font-bold flex items-center gap-1">
           <span class="material-symbols-outlined text-sm">desktop_windows</span>
@@ -67,20 +71,20 @@
           <span class="hidden xl:inline">Phone</span>
         </button>
       </div>
-      <a href="proposal/NIETS-Proposal-and-Quotation.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-gold text-navy text-xs font-bold hover:brightness-95 transition whitespace-nowrap">
-        Read Proposal
+      <a href="proposal/NIETS-Proposal-and-Quotation.html" target="_blank" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gold text-navy text-[11px] sm:text-xs font-bold hover:brightness-95 transition whitespace-nowrap">
+        Proposal
       </a>
     </div>
   </header>
 
   <!-- Plain-English Guide Strip -->
-  <div class="bg-[#0E2442] border-b border-white/10 px-4 py-2 flex items-center justify-between gap-3 text-xs shrink-0">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <span id="group-badge" class="px-2 py-0.5 rounded-full bg-gold/20 text-gold font-mono text-[11px] font-semibold shrink-0">Page 1 of 11</span>
+  <div class="bg-[#0E2442] border-b border-white/10 px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs shrink-0">
+    <div class="flex items-center gap-2 min-w-0">
+      <span id="group-badge" class="px-2 py-0.5 rounded-full bg-gold/20 text-gold font-mono text-[10px] sm:text-[11px] font-semibold shrink-0">Page 1 of 11</span>
       <span id="section-badge" class="px-2 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold shrink-0 hidden sm:inline">Main Website</span>
       <span id="pitch-tip" class="text-white/90 truncate">The welcoming front page where visitors learn about NIETS and enter all four programmes.</span>
     </div>
-    <button onclick="toggleOverview()" class="text-[11px] font-semibold text-gold hover:underline shrink-0 whitespace-nowrap">
+    <button onclick="toggleOverview()" class="hidden md:inline text-[11px] font-semibold text-gold hover:underline shrink-0 whitespace-nowrap">
       All 11 Pages ▾
     </button>
   </div>
