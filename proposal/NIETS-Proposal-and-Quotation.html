@@ -32,25 +32,30 @@
   <style>
     @page { size: A4; margin: 13mm 14mm 14mm 14mm; }
     @media print {
-      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 0 !important; }
       .no-print { display: none !important; }
       .page-card { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; border-radius: 0 !important; }
       .page-break { page-break-before: always; break-before: page; }
       .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+      .print-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+      .print-grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+      .print-accept { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+      .print-accept > :first-child { grid-column: span 7 / span 7 !important; }
+      .print-accept > :last-child { grid-column: span 5 / span 5 !important; }
     }
     body { font-feature-settings: "tnum" 1; }
   </style>
 </head>
-<body class="bg-slate-100 text-[#1B1B1E] font-body antialiased py-6 px-4">
+<body class="bg-slate-100 text-[#1B1B1E] font-body antialiased py-3 sm:py-6 px-2.5 sm:px-4">
 
   <!-- Print Helper Bar (Never appears in the PDF) -->
-  <div class="no-print max-w-[210mm] mx-auto mb-4 bg-navy text-white rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-md">
-    <div class="text-xs leading-snug">
+  <div class="no-print max-w-[210mm] mx-auto mb-3 sm:mb-4 bg-navy text-white rounded-xl px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shadow-md">
+    <div class="text-[11.5px] sm:text-xs leading-snug">
       <strong class="text-gold">Ready to Save as PDF</strong> · Click <strong>Print / Save as PDF</strong>, choose <em>Save as PDF</em>, enable <em>Background graphics</em>, and turn off <em>Headers and footers</em>.
     </div>
-    <div class="flex gap-2">
-      <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-navy-soft border border-white/15 text-xs font-semibold hover:bg-white/10">← View Live Prototype</a>
-      <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-gold text-navy text-xs font-bold hover:brightness-95">Print / Save as PDF</button>
+    <div class="flex gap-2 shrink-0">
+      <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-navy-soft border border-white/15 text-xs font-semibold hover:bg-white/10 whitespace-nowrap">← Live Prototype</a>
+      <button onclick="window.print()" class="px-3.5 sm:px-4 py-1.5 rounded-lg bg-gold text-navy text-xs font-bold hover:brightness-95 whitespace-nowrap">Save as PDF</button>
     </div>
   </div>
 
@@ -58,41 +63,41 @@
   <article class="page-card max-w-[210mm] mx-auto bg-white shadow-xl rounded-xl border border-slate-200 overflow-hidden">
 
     <!-- ==================== PAGE 1 ==================== -->
-    <header class="bg-navy text-white px-9 py-7 border-b-4 border-gold">
-      <div class="flex items-start justify-between gap-6">
-        <div class="flex items-center gap-4">
-          <svg class="w-12 h-12 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <header class="bg-navy text-white px-5 sm:px-9 py-6 sm:py-7 border-b-4 border-gold">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 sm:gap-6">
+        <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+          <svg class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="20" cy="20" r="19" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"></circle>
             <path d="M12 14.5C14.5 13 17.5 13 20 14.5C22.5 13 25.5 13 28 14.5V26.5C25.5 25 22.5 25 20 26.5C17.5 25 14.5 25 12 26.5V14.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
             <path d="M20 14.5V26.5" stroke="#C9A227" stroke-width="1.6"></path>
           </svg>
-          <div>
-            <div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase font-semibold">Project Proposal &amp; Quotation</div>
-            <h1 class="font-headline text-[27px] font-bold leading-tight mt-0.5">NIETS Integrated Website &amp; Management System</h1>
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] tracking-[0.18em] text-gold uppercase font-semibold">Project Proposal &amp; Quotation</div>
+            <h1 class="font-headline text-[21px] sm:text-[27px] font-bold leading-tight mt-0.5">NIETS Integrated Website &amp; Management System</h1>
             <p class="text-xs text-navy-muted mt-1">Network of Innovators in Engineering, Technology and Science</p>
           </div>
         </div>
-        <div class="text-right shrink-0 text-[11px] text-navy-muted font-mono leading-relaxed">
+        <div class="sm:text-right shrink-0 text-[11px] text-navy-muted font-mono leading-relaxed flex sm:block flex-wrap gap-x-3 gap-y-0.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
           <div class="text-white font-semibold">25 December 2026</div>
           <div>Valid for 30 Days</div>
-          <div class="text-gold mt-1">Ref: NIETS-2026-Q01</div>
+          <div class="text-gold sm:mt-1">Ref: NIETS-2026-Q01</div>
         </div>
       </div>
 
-      <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 text-xs">
         <div>
           <span class="text-navy-muted">Prepared by:</span>
           <strong class="text-white ml-1">Abdulrasheed Salihu Yusuf</strong>
-          <span class="text-navy-muted ml-2">· Software Developer &amp; Data Analyst</span>
+          <span class="text-navy-muted block sm:inline sm:ml-2">Software Developer &amp; Data Analyst</span>
         </div>
-        <div class="font-mono text-[11px] text-gold">09060664394 · sabdulrasheed2804@gmail.com</div>
+        <div class="font-mono text-[11px] text-gold break-all sm:break-normal">09060664394 · sabdulrasheed2804@gmail.com</div>
       </div>
     </header>
 
-    <div class="px-9 py-6 space-y-5 text-[12.5px] leading-relaxed">
+    <div class="px-5 sm:px-9 py-5 sm:py-6 space-y-5 text-[12.5px] leading-relaxed">
 
       <!-- At-a-Glance Summary Cards -->
-      <section class="grid grid-cols-3 gap-3 avoid-break">
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 avoid-break">
         <div class="p-3.5 rounded-lg bg-[#F5F3F6] border border-slate-200 border-l-4 border-l-navy">
           <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Total Cost</div>
           <div class="font-headline text-2xl font-bold text-navy mt-0.5">₦2,800,000</div>
@@ -135,50 +140,52 @@
           Visitors enter through one main website (<span class="font-mono text-[11px]">www.niets.org</span>) and easily navigate to the service they need:
         </p>
 
-        <table class="w-full text-left border-collapse text-[11.5px]">
-          <thead>
-            <tr class="bg-navy text-white">
-              <th class="py-2 px-3 font-semibold rounded-tl-md w-[25%]">Section</th>
-              <th class="py-2 px-3 font-semibold w-[51%]">What Users &amp; Staff Can Do</th>
-              <th class="py-2 px-3 font-semibold rounded-tr-md w-[24%]">Who Manages It</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 border border-slate-200">
-            <tr>
-              <td class="py-2 px-3 font-semibold text-navy">Main Website</td>
-              <td class="py-2 px-3 text-slate-700">Home page, About NIETS, News &amp; Updates, Contact form, and clear links into all four programmes.</td>
-              <td class="py-2 px-3 text-slate-600">Super Administrator</td>
-            </tr>
-            <tr class="bg-slate-50/70">
-              <td class="py-2 px-3 font-semibold text-membership">NIETS Membership</td>
-              <td class="py-2 px-3 text-slate-700">Apply and renew online, pay membership dues securely, browse the member directory, and download official certificates with a QR code.</td>
-              <td class="py-2 px-3 text-slate-600">Membership Admin</td>
-            </tr>
-            <tr>
-              <td class="py-2 px-3 font-semibold text-journal">JETS Journal</td>
-              <td class="py-2 px-3 text-slate-700">Submit research papers, run blind peer review, track progress step-by-step, make editorial decisions, and publish approved articles online.</td>
-              <td class="py-2 px-3 text-slate-600">Editor-in-Chief &amp; 4 Associate Editors</td>
-            </tr>
-            <tr class="bg-slate-50/70">
-              <td class="py-2 px-3 font-semibold text-conference">International Conference</td>
-              <td class="py-2 px-3 text-slate-700">Register and pay conference fees online, submit abstracts, view the event programme, and publish conference proceedings.</td>
-              <td class="py-2 px-3 text-slate-600">Conference Admin</td>
-            </tr>
-            <tr>
-              <td class="py-2 px-3 font-semibold text-trainings">Trainings</td>
-              <td class="py-2 px-3 text-slate-700">Browse courses and workshops, enrol and pay online, record participant attendance, and issue QR-verified completion certificates.</td>
-              <td class="py-2 px-3 text-slate-600">Trainings Admin</td>
-            </tr>
-            <tr class="bg-navy/5">
-              <td class="py-2 px-3 font-semibold text-navy">Overall Control &amp; Safety</td>
-              <td class="py-2 px-3 text-slate-700">Create or pause administrator accounts, view summary reports across all programmes, review activity history, and monitor daily backups.</td>
-              <td class="py-2 px-3 font-semibold text-navy">Super Administrator Only</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="overflow-x-auto -mx-1 px-1">
+          <table class="w-full min-w-[540px] text-left border-collapse text-[11.5px]">
+            <thead>
+              <tr class="bg-navy text-white">
+                <th class="py-2 px-3 font-semibold rounded-tl-md w-[25%]">Section</th>
+                <th class="py-2 px-3 font-semibold w-[51%]">What Users &amp; Staff Can Do</th>
+                <th class="py-2 px-3 font-semibold rounded-tr-md w-[24%]">Who Manages It</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border border-slate-200">
+              <tr>
+                <td class="py-2 px-3 font-semibold text-navy">Main Website</td>
+                <td class="py-2 px-3 text-slate-700">Home page, About NIETS, News &amp; Updates, Contact form, and clear links into all four programmes.</td>
+                <td class="py-2 px-3 text-slate-600">Super Administrator</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-2 px-3 font-semibold text-membership">NIETS Membership</td>
+                <td class="py-2 px-3 text-slate-700">Apply and renew online, pay membership dues securely, browse the member directory, and download official certificates with a QR code.</td>
+                <td class="py-2 px-3 text-slate-600">Membership Admin</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-journal">JETS Journal</td>
+                <td class="py-2 px-3 text-slate-700">Submit research papers, run blind peer review, track progress step-by-step, make editorial decisions, and publish approved articles online.</td>
+                <td class="py-2 px-3 text-slate-600">Editor-in-Chief &amp; 4 Associate Editors</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-2 px-3 font-semibold text-conference">International Conference</td>
+                <td class="py-2 px-3 text-slate-700">Register and pay conference fees online, submit abstracts, view the event programme, and publish conference proceedings.</td>
+                <td class="py-2 px-3 text-slate-600">Conference Admin</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-trainings">Trainings</td>
+                <td class="py-2 px-3 text-slate-700">Browse courses and workshops, enrol and pay online, record participant attendance, and issue QR-verified completion certificates.</td>
+                <td class="py-2 px-3 text-slate-600">Trainings Admin</td>
+              </tr>
+              <tr class="bg-navy/5">
+                <td class="py-2 px-3 font-semibold text-navy">Overall Control &amp; Safety</td>
+                <td class="py-2 px-3 text-slate-700">Create or pause administrator accounts, view summary reports across all programmes, review activity history, and monitor daily backups.</td>
+                <td class="py-2 px-3 font-semibold text-navy">Super Administrator Only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <!-- Plain-English Everyday Benefits -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-[10.5px]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print-grid-4 gap-2.5 pt-1 text-[10.5px]">
           <div class="p-2.5 rounded-lg bg-[#F5F3F6] border border-slate-200">
             <strong class="text-navy block mb-0.5">Fake-Proof Certificates</strong>
             Anyone can scan a certificate's QR code with a phone to confirm in seconds that it is genuine.
@@ -201,7 +208,7 @@
       <!-- How Separate Accounts Work (Very clear for non-tech readers!) -->
       <section class="p-4 rounded-xl bg-slate-50 border border-slate-200 avoid-break">
         <h3 class="font-bold text-sm text-navy mb-2">How Access Levels Work (Simple Overview)</h3>
-        <div class="grid grid-cols-3 gap-3 text-[11px]">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-[11px]">
           <div class="bg-white p-3 rounded-lg border border-slate-200">
             <div class="font-bold text-navy">👑 Super Administrator</div>
             <p class="text-slate-600 mt-1">Sees all four platforms, creates local admin accounts, checks reports, and adjusts settings.</p>
@@ -225,11 +232,11 @@
 
     <!-- ==================== PAGE 2 ==================== -->
     <div class="page-break"></div>
-    <div class="px-9 py-6 space-y-5 text-[12.5px] leading-relaxed">
+    <div class="px-5 sm:px-9 py-5 sm:py-6 space-y-5 text-[12.5px] leading-relaxed border-t border-slate-200 sm:border-t-0">
 
       <!-- JETS Workflow -->
       <section class="space-y-3 avoid-break">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-1">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-1">
           <h2 class="font-headline text-lg font-bold text-navy">3. How the JETS Journal Works</h2>
           <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-journal-bg text-journal font-semibold">FOLLOWS GLOBAL STANDARDS</span>
         </div>
@@ -239,7 +246,7 @@
         </p>
 
         <!-- 7-Stage Visual Flow -->
-        <div class="grid grid-cols-7 gap-1.5 text-center text-[9.5px] avoid-break">
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 print-grid-7 gap-2 sm:gap-1.5 text-center text-[10px] sm:text-[9.5px] avoid-break">
           <div class="p-2 rounded-md bg-membership-bg/60 border border-membership/25">
             <div class="font-bold text-navy">1. Submitted</div>
             <div class="text-slate-600 mt-0.5">Author uploads paper &amp; gets ID number</div>
@@ -333,46 +340,51 @@
       <section class="space-y-2.5 avoid-break">
         <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">6. Delivery Schedule (14 Weeks)</h2>
         <p class="text-[11.5px] text-slate-600">Work is broken into five manageable stages so NIETS can review progress regularly:</p>
-        <div class="space-y-2 text-[11px]">
-          <div class="grid grid-cols-12 items-center gap-2">
-            <div class="col-span-4 font-semibold text-navy">Stage 1 · Weeks 1–2</div>
-            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+        <div class="space-y-2.5 sm:space-y-2 text-[11px]">
+          <div class="grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-1 sm:gap-2">
+            <div class="sm:col-span-4 font-semibold text-navy">Stage 1 · Weeks 1–2</div>
+            <div class="sm:col-span-8 bg-slate-100 rounded-full h-3 sm:h-5 p-0.5 flex items-center">
               <div class="bg-navy h-full rounded-full" style="width:14.3%"></div>
-              <span class="ml-2 text-slate-700 font-medium">Final requirements &amp; design approval</span>
+              <span class="ml-2 text-slate-700 font-medium hidden sm:inline">Final requirements &amp; design approval</span>
             </div>
+            <div class="text-slate-600 text-[10.5px] sm:hidden">Final requirements &amp; design approval</div>
           </div>
-          <div class="grid grid-cols-12 items-center gap-2">
-            <div class="col-span-4 font-semibold text-membership">Stage 2 · Weeks 3–6</div>
-            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+          <div class="grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-1 sm:gap-2">
+            <div class="sm:col-span-4 font-semibold text-membership">Stage 2 · Weeks 3–6</div>
+            <div class="sm:col-span-8 bg-slate-100 rounded-full h-3 sm:h-5 p-0.5 flex items-center">
               <div style="width:14.3%"></div>
               <div class="bg-membership h-full rounded-full" style="width:28.6%"></div>
-              <span class="ml-2 text-slate-700 font-medium truncate">Main website, logins, Super Admin &amp; Membership</span>
+              <span class="ml-2 text-slate-700 font-medium truncate hidden sm:inline">Main website, logins, Super Admin &amp; Membership</span>
             </div>
+            <div class="text-slate-600 text-[10.5px] sm:hidden">Main website, logins, Super Admin &amp; Membership</div>
           </div>
-          <div class="grid grid-cols-12 items-center gap-2">
-            <div class="col-span-4 font-semibold text-conference">Stage 3 · Weeks 7–9</div>
-            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+          <div class="grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-1 sm:gap-2">
+            <div class="sm:col-span-4 font-semibold text-conference">Stage 3 · Weeks 7–9</div>
+            <div class="sm:col-span-8 bg-slate-100 rounded-full h-3 sm:h-5 p-0.5 flex items-center">
               <div style="width:42.9%"></div>
               <div class="bg-conference h-full rounded-full" style="width:21.4%"></div>
-              <span class="ml-2 text-slate-700 font-medium truncate">Conference, Trainings &amp; QR certificates</span>
+              <span class="ml-2 text-slate-700 font-medium truncate hidden sm:inline">Conference, Trainings &amp; QR certificates</span>
             </div>
+            <div class="text-slate-600 text-[10.5px] sm:hidden">Conference, Trainings &amp; QR certificates</div>
           </div>
-          <div class="grid grid-cols-12 items-center gap-2">
-            <div class="col-span-4 font-semibold text-journal">Stage 4 · Weeks 10–12</div>
-            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+          <div class="grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-1 sm:gap-2">
+            <div class="sm:col-span-4 font-semibold text-journal">Stage 4 · Weeks 10–12</div>
+            <div class="sm:col-span-8 bg-slate-100 rounded-full h-3 sm:h-5 p-0.5 flex items-center">
               <div style="width:64.3%"></div>
               <div class="bg-journal h-full rounded-full" style="width:21.4%"></div>
-              <span class="ml-2 text-slate-700 font-medium truncate">JETS Journal setup &amp; NIETS branding</span>
+              <span class="ml-2 text-slate-700 font-medium truncate hidden sm:inline">JETS Journal setup &amp; NIETS branding</span>
             </div>
+            <div class="text-slate-600 text-[10.5px] sm:hidden">JETS Journal setup &amp; NIETS branding</div>
           </div>
-          <div class="grid grid-cols-12 items-center gap-2">
-            <div class="col-span-4 font-semibold text-navy">Stage 5 · Weeks 13–14</div>
-            <div class="col-span-8 bg-slate-100 rounded-full h-5 p-0.5 flex items-center">
+          <div class="grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-1 sm:gap-2">
+            <div class="sm:col-span-4 font-semibold text-navy">Stage 5 · Weeks 13–14</div>
+            <div class="sm:col-span-8 bg-slate-100 rounded-full h-3 sm:h-5 p-0.5 flex items-center">
               <div style="width:85.7%"></div>
               <div class="bg-gold h-full rounded-full" style="width:14.3%"></div>
             </div>
+            <div class="text-slate-600 text-[10.5px] sm:hidden">Full testing, going live, backup check &amp; staff training</div>
           </div>
-          <div class="text-right text-[10px] text-slate-600 -mt-1">Stage 5: Full testing, going live, backup check &amp; staff training</div>
+          <div class="text-right text-[10px] text-slate-600 -mt-1 hidden sm:block">Stage 5: Full testing, going live, backup check &amp; staff training</div>
         </div>
       </section>
 
@@ -384,64 +396,66 @@
 
     <!-- ==================== PAGE 3 ==================== -->
     <div class="page-break"></div>
-    <div class="px-9 py-6 space-y-5 text-[12.5px] leading-relaxed">
+    <div class="px-5 sm:px-9 py-5 sm:py-6 space-y-5 text-[12.5px] leading-relaxed border-t border-slate-200 sm:border-t-0">
 
       <!-- Core Quotation -->
       <section class="space-y-3 avoid-break">
         <h2 class="font-headline text-lg font-bold text-navy border-b border-slate-200 pb-1">7. Cost Breakdown (Quotation)</h2>
-        <table class="w-full text-left border-collapse text-[12px]">
-          <thead>
-            <tr class="bg-navy text-white">
-              <th class="py-2.5 px-4 font-semibold rounded-tl-md">What You Get</th>
-              <th class="py-2.5 px-4 font-semibold">Included Features</th>
-              <th class="py-2.5 px-4 font-semibold text-right rounded-tr-md">Cost (₦)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 border border-slate-200">
-            <tr>
-              <td class="py-2.5 px-4 font-semibold text-navy">Main Website</td>
-              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Home, About, News &amp; Updates, Contact, mobile-ready layout</td>
-              <td class="py-2.5 px-4 text-right font-mono">300,000</td>
-            </tr>
-            <tr class="bg-slate-50/70">
-              <td class="py-2.5 px-4 font-semibold text-membership">NIETS Membership</td>
-              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Registration, renewals, dues payment, directory &amp; QR certificates</td>
-              <td class="py-2.5 px-4 text-right font-mono">450,000</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-4 font-semibold text-journal">JETS Journal</td>
-              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Academic journal setup, blind peer review &amp; NIETS design theme</td>
-              <td class="py-2.5 px-4 text-right font-mono">700,000</td>
-            </tr>
-            <tr class="bg-slate-50/70">
-              <td class="py-2.5 px-4 font-semibold text-conference">International Conference</td>
-              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Registration, fees, abstracts, programme &amp; proceedings</td>
-              <td class="py-2.5 px-4 text-right font-mono">500,000</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-4 font-semibold text-trainings">Trainings Portal</td>
-              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Course sign-up, fees, attendance tracking &amp; QR certificates</td>
-              <td class="py-2.5 px-4 text-right font-mono">400,000</td>
-            </tr>
-            <tr class="bg-slate-50/70">
-              <td class="py-2.5 px-4 font-semibold text-navy">Sign-In, Roles &amp; Super Admin</td>
-              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Separate admin accounts, summary reports, activity history &amp; backups</td>
-              <td class="py-2.5 px-4 text-right font-mono">300,000</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-4 font-semibold text-navy">Testing, Launch &amp; Training</td>
-              <td class="py-2.5 px-4 text-slate-600 text-[11px]">Quality checks, live setup &amp; practical training for all NIETS admins</td>
-              <td class="py-2.5 px-4 text-right font-mono">150,000</td>
-            </tr>
-            <tr class="bg-navy text-white font-bold">
-              <td class="py-3 px-4 rounded-bl-md" colspan="2">Total Project Cost</td>
-              <td class="py-3 px-4 text-right font-mono text-[15px] text-gold rounded-br-md">₦2,800,000</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="overflow-x-auto -mx-1 px-1">
+          <table class="w-full min-w-[480px] text-left border-collapse text-[12px]">
+            <thead>
+              <tr class="bg-navy text-white">
+                <th class="py-2.5 px-3 sm:px-4 font-semibold rounded-tl-md">What You Get</th>
+                <th class="py-2.5 px-3 sm:px-4 font-semibold">Included Features</th>
+                <th class="py-2.5 px-3 sm:px-4 font-semibold text-right rounded-tr-md">Cost (₦)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border border-slate-200">
+              <tr>
+                <td class="py-2.5 px-3 sm:px-4 font-semibold text-navy">Main Website</td>
+                <td class="py-2.5 px-3 sm:px-4 text-slate-600 text-[11px]">Home, About, News &amp; Updates, Contact, mobile-ready layout</td>
+                <td class="py-2.5 px-3 sm:px-4 text-right font-mono whitespace-nowrap">300,000</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-2.5 px-3 sm:px-4 font-semibold text-membership">NIETS Membership</td>
+                <td class="py-2.5 px-3 sm:px-4 text-slate-600 text-[11px]">Registration, renewals, dues payment, directory &amp; QR certificates</td>
+                <td class="py-2.5 px-3 sm:px-4 text-right font-mono whitespace-nowrap">450,000</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 sm:px-4 font-semibold text-journal">JETS Journal</td>
+                <td class="py-2.5 px-3 sm:px-4 text-slate-600 text-[11px]">Academic journal setup, blind peer review &amp; NIETS design theme</td>
+                <td class="py-2.5 px-3 sm:px-4 text-right font-mono whitespace-nowrap">700,000</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-2.5 px-3 sm:px-4 font-semibold text-conference">International Conference</td>
+                <td class="py-2.5 px-3 sm:px-4 text-slate-600 text-[11px]">Registration, fees, abstracts, programme &amp; proceedings</td>
+                <td class="py-2.5 px-3 sm:px-4 text-right font-mono whitespace-nowrap">500,000</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 sm:px-4 font-semibold text-trainings">Trainings Portal</td>
+                <td class="py-2.5 px-3 sm:px-4 text-slate-600 text-[11px]">Course sign-up, fees, attendance tracking &amp; QR certificates</td>
+                <td class="py-2.5 px-3 sm:px-4 text-right font-mono whitespace-nowrap">400,000</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-2.5 px-3 sm:px-4 font-semibold text-navy">Sign-In, Roles &amp; Super Admin</td>
+                <td class="py-2.5 px-3 sm:px-4 text-slate-600 text-[11px]">Separate admin accounts, summary reports, activity history &amp; backups</td>
+                <td class="py-2.5 px-3 sm:px-4 text-right font-mono whitespace-nowrap">300,000</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 sm:px-4 font-semibold text-navy">Testing, Launch &amp; Training</td>
+                <td class="py-2.5 px-3 sm:px-4 text-slate-600 text-[11px]">Quality checks, live setup &amp; practical training for all NIETS admins</td>
+                <td class="py-2.5 px-3 sm:px-4 text-right font-mono whitespace-nowrap">150,000</td>
+              </tr>
+              <tr class="bg-navy text-white font-bold">
+                <td class="py-3 px-3 sm:px-4 rounded-bl-md" colspan="2">Total Project Cost</td>
+                <td class="py-3 px-3 sm:px-4 text-right font-mono text-[15px] text-gold rounded-br-md whitespace-nowrap">₦2,800,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <!-- Payment Schedule Cards -->
-        <div class="grid grid-cols-3 gap-3 text-center pt-1">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center pt-1">
           <div class="p-3 rounded-lg bg-[#F5F3F6] border border-slate-200">
             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">1st Payment · Start</div>
             <div class="font-headline text-lg font-bold text-navy">₦1,120,000</div>
@@ -495,7 +509,7 @@
 
       <!-- Acceptance & Contact -->
       <section class="bg-navy text-white rounded-xl p-5 avoid-break">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="grid grid-cols-1 md:grid-cols-12 print-accept gap-5 items-center">
           <div class="md:col-span-7 space-y-1.5">
             <div class="font-mono text-[10px] text-gold uppercase tracking-widest font-semibold">Next Steps</div>
             <h2 class="font-headline text-xl font-bold">Ready to Walk the Panel Through the Demo</h2>
